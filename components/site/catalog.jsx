@@ -47,7 +47,7 @@ export default function Catalog({ components }) {
                 const items = matches.filter((c) => c.categories?.includes(group.id));
                 if (!items.length) return null;
                 return (
-                    <section key={group.id} className="rounded-2xl border bg-card/40 p-6">
+                    <section key={group.id} id={group.id} className="scroll-mt-20 rounded-2xl border bg-card/40 p-6">
                         <div className="mb-6">
                             <h2 className="text-xl font-semibold">{group.title}</h2>
                             <p className="text-sm text-muted-foreground">{group.text}</p>

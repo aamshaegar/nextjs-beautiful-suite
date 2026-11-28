@@ -13,6 +13,7 @@ import CardFan from "@/registry/beautiful/books/card-fan";
 import FlipBook from "@/registry/beautiful/books/flip-book";
 import NotificationBadge from "@/registry/beautiful/feedback/notification-badge";
 import SpinningRings from "@/registry/beautiful/content/spinning-rings";
+import Orbit from "@/registry/beautiful/content/orbit";
 import { IMAGES } from "./sample-images";
 
 // Small looping previews (like a gif) for the components catalog.
@@ -630,6 +631,14 @@ function InfoTooltipThumb() {
     );
 }
 
+const OrbitThumb = () => (
+    <div className="w-28">
+        <Orbit size={112} speed={14} rings={1} shape="petal" variant="gradient" color="violet" arms={false}
+            items={["blue", "violet", "rose", "amber", "emerald"].map((color) => ({ label: "", color }))}
+            center={{ title: "" }} />
+    </div>
+);
+
 const SpinningRingsThumb = () => (
     <div className="relative h-28 w-44 overflow-hidden rounded-md" style={{ background: "linear-gradient(135deg, #1e1b4b, #4338ca)" }}>
         <SpinningRings size={150} speed={20} opacity={0.3} />
@@ -725,6 +734,7 @@ const thumbs = {
     breadcrumbs: BreadcrumbsThumb,
     "notification-badge": NotificationBadgeThumb,
     "info-tooltip": InfoTooltipThumb,
+    orbit: OrbitThumb,
     "spinning-rings": SpinningRingsThumb,
     steps: StepsThumb,
     "fade-component": FadeComponentThumb,

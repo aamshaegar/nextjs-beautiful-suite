@@ -577,6 +577,21 @@
       ]
     },
     {
+      "name": "orbit",
+      "type": "registry:ui",
+      "title": "Orbit",
+      "description": "An orbital menu: links shaped as circles, petals or leaves turning around a central circle, with rings, arms, any speed, color and style.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/orbit.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinning-rings",
       "type": "registry:ui",
       "title": "Spinning Rings",

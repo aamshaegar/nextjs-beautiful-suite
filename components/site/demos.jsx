@@ -40,6 +40,7 @@ import Breadcrumbs from "@/registry/beautiful/navigation/breadcrumbs";
 import NotificationBadge from "@/registry/beautiful/feedback/notification-badge";
 import InfoTooltip from "@/registry/beautiful/feedback/info-tooltip";
 import SpinningRings from "@/registry/beautiful/content/spinning-rings";
+import Orbit from "@/registry/beautiful/content/orbit";
 import Steps from "@/registry/beautiful/content/steps";
 import PillNavbar from "@/registry/beautiful/navigation/pill-navbar";
 import PinMap from "@/registry/beautiful/maps/pin-map";
@@ -751,6 +752,47 @@ const InfoTooltipDemo = () => (
     </WithColor>
 );
 
+const ORBIT_ITEMS = [
+    { label: "Projects", href: "#projects", icon: "◆" },
+    { label: "Research", href: "#research", icon: "✦" },
+    { label: "Archive", href: "#archive", icon: "❖" },
+    { label: "Team", href: "#team", icon: "●" },
+    { label: "Events", href: "#events", icon: "✺" },
+    { label: "Contact", href: "#contact", icon: "✉" },
+];
+const ORBIT_RAINBOW = ["blue", "violet", "rose", "amber", "emerald", "cyan"];
+
+function OrbitDemo() {
+    const [color, setColor] = useState("violet");
+    const [shape, setShape] = useState("petal");
+    const [variant, setVariant] = useState("gradient");
+    const [ringStyle, setRingStyle] = useState("dashed");
+    const [speed, setSpeed] = useState(60);
+    const [rainbow, setRainbow] = useState(false);
+    const items = rainbow ? ORBIT_ITEMS.map((it, i) => ({ ...it, color: ORBIT_RAINBOW[i] })) : ORBIT_ITEMS;
+    const select = (label, value, set, options) => (
+        <label className="flex items-center gap-2">{label}
+            <select value={value} onChange={(e) => set(e.target.value)} className="rounded-md border bg-background px-2 py-1">
+                {options.map((o) => <option key={o}>{o}</option>)}
+            </select>
+        </label>
+    );
+    return (
+        <div className="w-full space-y-6">
+            <Orbit items={items} color={HEX[color] ?? color} shape={shape} variant={variant} ringStyle={ringStyle} rings={3}
+                speed={speed} size={560} center={{ title: "Welcome", subtitle: "Pick a topic" }} />
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+                <ColorPicker color={color} onChange={setColor} />
+                {select("Shape", shape, setShape, ["circle", "petal", "leaf", "rounded"])}
+                {select("Style", variant, setVariant, ["glass", "solid", "gradient", "soft", "outline"])}
+                {select("Rings", ringStyle, setRingStyle, ["solid", "dashed", "dotted", "double"])}
+                <label className="flex items-center gap-2"><input type="checkbox" checked={rainbow} onChange={(e) => setRainbow(e.target.checked)} /> One color each</label>
+                <label className="ml-auto flex items-center gap-2">Seconds per turn <input type="range" min={0} max={180} step={10} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} /><code>{speed || "still"}</code></label>
+            </div>
+        </div>
+    );
+}
+
 function SpinningRingsDemo() {
     const [color, setColor] = useState("white");
     const [rings, setRings] = useState(2);
@@ -864,6 +906,7 @@ const demos = {
     breadcrumbs: BreadcrumbsDemo,
     "notification-badge": NotificationBadgeDemo,
     "info-tooltip": InfoTooltipDemo,
+    orbit: OrbitDemo,
     "spinning-rings": SpinningRingsDemo,
     steps: StepsDemo,
     "fade-component": FadeComponentDemo,
