@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CodeBlock } from "@/components/site/code-block";
 import { addCommand } from "@/lib/site";
 
@@ -49,6 +50,7 @@ export default function App() {
       <ul>
         <li><strong>Links:</strong> components that render links use <code>&lt;a&gt;</code>. With React Router pass <code>linkAs={"{Link}"}</code> and <code>linkProp=&quot;to&quot;</code>.</li>
         <li><strong>PDF Reader:</strong> run <code>npm install react-pdf</code>. The PDF worker is loaded with <code>new URL(…, import.meta.url)</code>, which Vite supports out of the box.</li>
+        <li><strong>Maps:</strong> run <code>npm install maplibre-gl</code> and copy its worker to <code>public/maplibre/</code>, see <Link href="/docs/maps">Maps</Link>.</li>
         <li><strong>shadcn CLI:</strong> also works in Vite. Add the <code>@</code> path alias first (see the <a href="https://ui.shadcn.com/docs/installation/vite" target="_blank" rel="noreferrer">shadcn Vite guide</a>), then use the command from any component page.</li>
       </ul>
     </>

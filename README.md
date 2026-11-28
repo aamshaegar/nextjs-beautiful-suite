@@ -64,7 +64,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Docs: `/docs` (getting started), `/docs/nextjs`, `/docs/vite`, `/docs/page-transitions`.
+Docs (`/docs`): getting started, download script, components overview, Next.js, Vite, colors & theming, page transitions, maps, troubleshooting, contributing.
 
 ## Project structure
 

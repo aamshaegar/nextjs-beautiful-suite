@@ -19,7 +19,10 @@ export default function DocsHome() {
       <ul>
         <li><strong>React 19</strong></li>
         <li><strong>Tailwind CSS v4</strong> (the color classes use v4 syntax such as <code>bg-(--color)</code>)</li>
-        <li>Only the <Link href="/components/pdf-reader">PDF Reader</Link> needs an extra package: <code>react-pdf</code>.</li>
+        <li>
+          Extra packages only for three components: <Link href="/components/pdf-reader">PDF Reader</Link> (<code>react-pdf</code>)
+          and the <Link href="/docs/maps">maps</Link> (<code>maplibre-gl</code>). The download script installs them for you.
+        </li>
       </ul>
       <p>
         Works with <Link href="/docs/nextjs">Next.js</Link> (App Router) and <Link href="/docs/vite">Vite</Link>.
@@ -64,7 +67,14 @@ ${addCommand("navbar", "--dir", "src/ui")}`} />
 <Button color="var(--brand)">CSS variable</Button>
 
 // names: blue sky cyan teal emerald lime amber orange red rose pink violet indigo slate stone`} />
-      <p>The list lives at the top of each file (<code>const COLORS = …</code>): edit it to add your brand colors.</p>
+      <p>The list lives at the top of each file (<code>const COLORS = …</code>): edit it to add your brand colors. More in <Link href="/docs/colors">Colors &amp; theming</Link>.</p>
+
+      <h2>Next steps</h2>
+      <ul>
+        <li><Link href="/docs/components">Components overview</Link>: every component, its packages and where it runs.</li>
+        <li>Set up <Link href="/docs/nextjs">Next.js</Link> or <Link href="/docs/vite">Vite</Link>.</li>
+        <li>Something not working? See <Link href="/docs/troubleshooting">Troubleshooting</Link>.</li>
+      </ul>
     </>
   );
 }
