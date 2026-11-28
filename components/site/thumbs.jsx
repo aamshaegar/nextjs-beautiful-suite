@@ -625,7 +625,75 @@ const StepsThumb = () => (
     </Loop>
 );
 
+// the hover fill moves along the pill
+function PillNavbarThumb() {
+    const [on, setOn] = useState(0);
+    useEffect(() => {
+        const id = setInterval(() => setOn((i) => (i + 1) % 3), 1000);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white px-1.5 py-1.5 shadow-lg">
+            {[0, 1, 2].map((i) => (
+                <span key={i} className="rounded-full px-2.5 py-1 transition-colors duration-300" style={{ background: on === i ? "#6366f1" : "transparent" }}>
+                    <span className="block h-1.5 w-6 rounded" style={{ background: on === i ? "white" : "#a3a3a3" }} />
+                </span>
+            ))}
+            <span className="rounded-full px-2.5 py-1" style={{ background: "#6366f1" }}><span className="block h-1.5 w-7 rounded bg-white" /></span>
+        </div>
+    );
+}
+
+// a drawn mini map: streets, water and pins that drop in
+const MiniMap = ({ land, water, road, major }) => (
+    <svg viewBox="0 0 176 112" className="h-full w-full">
+        <rect width="176" height="112" fill={land} />
+        <path d="M0 80 Q40 60 70 78 T176 70 V112 H0Z" fill={water} />
+        <path d="M0 30 L176 46 M40 0 L64 112 M120 0 L104 112" stroke={road} strokeWidth="5" />
+        <path d="M0 58 Q80 40 176 20" stroke={major} strokeWidth="4" fill="none" />
+        <rect x="76" y="10" width="18" height="12" fill={road} opacity=".6" /><rect x="132" y="28" width="14" height="16" fill={road} opacity=".6" />
+    </svg>
+);
+
+const PinMapThumb = () => (
+    <Loop every={3000}>
+        {() => (
+            <div className="relative h-28 w-44 overflow-hidden rounded-md shadow-lg">
+                <MiniMap land="#f1f5f9" water="#bfdbfe" road="#ffffff" major="#fda4af" />
+                {[[40, 30, "#f43f5e"], [96, 52, "#f59e0b"], [134, 22, "#f43f5e"]].map(([x, y, c], i) => (
+                    <div key={i} className="absolute" style={{ left: x, top: y }}><FadeIn direction="down" delay={200 + i * 250} duration={500}>
+                        <svg viewBox="0 0 24 32" width="16" height="22"><path d="M12 1C6 1 1.5 5.5 1.5 11.3 1.5 19 12 31 12 31s10.5-12 10.5-19.7C22.5 5.5 18 1 12 1Z" fill={c} stroke="rgba(0,0,0,.3)" /><circle cx="12" cy="11.5" r="4.4" fill="white" /></svg>
+                    </FadeIn></div>
+                ))}
+            </div>
+        )}
+    </Loop>
+);
+
+const MAP_THEMES = [
+    { land: "#ecdcb4", water: "#b5bfa4", road: "#c9a978", major: "#7a4b2a" },
+    { land: "#0f172a", water: "#0c4a6e", road: "#334155", major: "#22d3ee" },
+    { land: "#eef2ff", water: "#a5b4fc", road: "#ffffff", major: "#6366f1" },
+];
+function StyledMapThumb() {
+    const [i, setI] = useState(0);
+    useEffect(() => {
+        const id = setInterval(() => setI((n) => (n + 1) % MAP_THEMES.length), 1600);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="relative h-28 w-44 overflow-hidden rounded-md shadow-lg">
+            {MAP_THEMES.map((t, n) => (
+                <div key={n} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: n === i ? 1 : 0 }}><MiniMap {...t} /></div>
+            ))}
+        </div>
+    );
+}
+
 const thumbs = {
+    "pin-map": PinMapThumb,
+    "styled-map": StyledMapThumb,
+    "pill-navbar": PillNavbarThumb,
     sidebar: SidebarThumb,
     "app-header": AppHeaderThumb,
     breadcrumbs: BreadcrumbsThumb,

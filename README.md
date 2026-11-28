@@ -26,7 +26,8 @@ Each component page of the docs site has these commands ready to copy, plus a **
 | Group | Components |
 | --- | --- |
 | Fade effects | Fade Component (page transitions), Fade In, Reveal, Crossfade Image, Scroll Hint |
-| Navigation | Navbar (solid, gradient, glass, slanted, floating, light), Sidebar, App Header, Breadcrumbs, Styled Link |
+| Navigation | Navbar (solid, gradient, glass, slanted, floating, light), Pill Navbar, Sidebar, App Header, Breadcrumbs, Styled Link |
+| Maps | Pin Map, Styled Map (OpenStreetMap + MapLibre, no API key) |
 | Books | Card Fan, Flip Book |
 | Collections | Card, Grid View, List View, Table View |
 | Content | Auto Accordion, Image Slideshow, FAQ, Video Cards, Team Grid, Clock Badge, Steps, Spinning Rings |
@@ -36,7 +37,7 @@ Each component page of the docs site has these commands ready to copy, plus a **
 | Pages | Status Screen |
 | Base | Button |
 
-Only **PDF Reader** needs an extra package (`react-pdf`). Each component page lists its dependencies.
+Only **PDF Reader** (`react-pdf`) and the **maps** (`maplibre-gl`) need an extra package. Each component page lists its dependencies.
 
 ## Docs site
 

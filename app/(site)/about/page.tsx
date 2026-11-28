@@ -22,6 +22,15 @@ export default function About() {
           Instead of copying the same fade effect, navbar or PDF viewer from one project to the next, every piece
           lives here once, made generic, colorable and ready to download.
         </p>
+        <Link href="/about/author"
+          className="group inline-flex items-center gap-3 rounded-2xl border bg-card/60 py-2 pr-5 pl-2 transition hover:border-primary/50 hover:shadow-lg">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">MC</span>
+          <span>
+            <span className="block text-sm font-semibold">About the author</span>
+            <span className="block text-xs text-muted-foreground">Michele Colombino · Full Stack AI Developer</span>
+          </span>
+          <span className="ml-2 text-primary transition-transform group-hover:translate-x-1">→</span>
+        </Link>
       </header>
 
       <section className="grid gap-4 sm:grid-cols-3">

@@ -6,7 +6,8 @@ import { Demo } from "@/components/site/demos";
 import { CodeBlock } from "@/components/site/code-block";
 import { Tabs } from "@/components/site/tabs";
 import { DownloadButton } from "@/components/site/download-button";
-import { GITHUB_URL, GITHUB_BRANCH } from "@/lib/site";
+import { PhoneFrame } from "@/components/site/phone-frame";
+import { GITHUB_URL, GITHUB_BRANCH, BASE_PATH } from "@/lib/site";
 
 export function generateStaticParams() {
   return components.map((c) => ({ name: c.name }));
@@ -39,6 +40,16 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
       <div className="flex min-h-48 items-center justify-center rounded-xl border bg-card/40 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] bg-[size:16px_16px] p-10">
         <Demo name={item.name} />
       </div>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-xl font-semibold">Smartphone view</h2>
+          <p className="text-sm text-muted-foreground">The same demo in a phone-sized window, so mobile layouts and breakpoints show exactly as on a real device.</p>
+        </div>
+        <div className="rounded-xl border bg-card/40 p-4">
+          <PhoneFrame src={`${BASE_PATH}/preview/${item.name}${process.env.STATIC_EXPORT === "1" ? "/" : ""}`} title={item.title} />
+        </div>
+      </section>
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">

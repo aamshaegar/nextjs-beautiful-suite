@@ -40,6 +40,9 @@ import NotificationBadge from "@/registry/beautiful/feedback/notification-badge"
 import InfoTooltip from "@/registry/beautiful/feedback/info-tooltip";
 import SpinningRings from "@/registry/beautiful/content/spinning-rings";
 import Steps from "@/registry/beautiful/content/steps";
+import PillNavbar from "@/registry/beautiful/navigation/pill-navbar";
+import PinMap from "@/registry/beautiful/maps/pin-map";
+import StyledMap, { makeMapStyle } from "@/registry/beautiful/maps/styled-map";
 import { IMAGES } from "./sample-images";
 import { BASE_PATH } from "@/lib/site";
 
@@ -756,7 +759,90 @@ const STEPS = [
 ];
 const StepsDemo = () => <WithColor initial="indigo">{(color) => <Steps key={color} title="How it works" steps={STEPS} color={color} className="w-full" />}</WithColor>;
 
+const PILL_LINKS = [
+    { href: "#home", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#terms", label: "Terms and conditions", short: "Terms" },
+    { href: "#privacy", label: "Privacy" },
+];
+
+function PillNavbarDemo() {
+    const [color, setColor] = useState("indigo");
+    const [active, setActive] = useState("#home");
+    const [logged, setLogged] = useState(false);
+    const pick = (e) => {
+        const a = e.target.closest("a[href^='#']");
+        if (a) { e.preventDefault(); setActive(a.getAttribute("href")); }
+    };
+    return (
+        <div className="w-full space-y-6">
+            <div onClickCapture={pick} className="relative flex h-56 items-start justify-center overflow-hidden rounded-xl pt-6"
+                style={{ background: `linear-gradient(160deg, color-mix(in oklab, ${HEX[color] ?? color} 25%, white), white)` }}>
+                <PillNavbar fixed={false} links={PILL_LINKS} active={active} color={HEX[color] ?? color}
+                    cta={logged ? { label: "Logout", icon: "⎋", onClick: () => setLogged(false) } : { label: "Login", icon: "→", onClick: () => setLogged(true) }} />
+            </div>
+            <ColorPicker color={color} onChange={setColor} />
+        </div>
+    );
+}
+
+const WORKER = `${BASE_PATH}/maplibre/maplibre-gl-worker.mjs`;
+const PLACES = [
+    { id: 1, lng: 12.4922, lat: 41.8902, title: "Colosseum", text: "Rome, Lazio" },
+    { id: 2, lng: 14.4848, lat: 40.7484, title: "Pompeii", text: "Campania", color: "amber" },
+    { id: 3, lng: 11.2558, lat: 43.7731, title: "Duomo", text: "Florence, Tuscany" },
+    { id: 4, lng: 10.3966, lat: 43.7230, title: "Leaning Tower", text: "Pisa, Tuscany" },
+    { id: 5, lng: 12.3155, lat: 45.4341, title: "St Mark's", text: "Venice, Veneto", color: "emerald" },
+    { id: 6, lng: 7.6858, lat: 45.0703, title: "Mole Antonelliana", text: "Turin, Piedmont", color: "violet" },
+    { id: 7, lng: 15.5794, lat: 38.1102, title: "Messina", text: "Sicily" },
+    { id: 8, lng: 13.3615, lat: 38.1157, title: "Palermo", text: "Sicily" },
+];
+
+function PinMapDemo() {
+    const [color, setColor] = useState("rose");
+    const [selected, setSelected] = useState(null);
+    const [theme, setTheme] = useState("osm");
+    const mapStyle = theme === "osm" ? undefined : makeMapStyle(theme, HEX[color] ?? color);
+    return (
+        <div className="w-full space-y-5">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="text-muted-foreground">Fly to:</span>
+                {PLACES.slice(0, 5).map((p) => (
+                    <button key={p.id} onClick={() => setSelected(p.id)}
+                        className={`rounded-full border px-3 py-1 transition ${selected === p.id ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{p.title}</button>
+                ))}
+                <select value={theme} onChange={(e) => setTheme(e.target.value)} className="ml-auto rounded-lg border bg-card px-2 py-1.5">
+                    {["osm", "light", "dark", "mono", "ancient"].map((t) => <option key={t}>{t}</option>)}
+                </select>
+            </div>
+            <PinMap key={theme} className="h-[26rem] w-full" pins={PLACES} color={HEX[color] ?? color} selected={selected}
+                onSelect={(p) => setSelected(p?.id ?? null)} mapStyle={mapStyle} workerUrl={WORKER} />
+            <ColorPicker color={color} onChange={setColor} />
+        </div>
+    );
+}
+
+function StyledMapDemo() {
+    const [color, setColor] = useState("blue");
+    const [theme, setTheme] = useState("ancient");
+    return (
+        <div className="w-full space-y-5">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+                {["light", "dark", "mono", "ancient"].map((t) => (
+                    <button key={t} onClick={() => setTheme(t)}
+                        className={`rounded-full border px-3 py-1 capitalize transition ${theme === t ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{t}</button>
+                ))}
+            </div>
+            <StyledMap className="h-[26rem] w-full" theme={theme} color={HEX[color] ?? color} center={[11.25, 43.77]} zoom={12} workerUrl={WORKER} />
+            <ColorPicker color={color} onChange={setColor} />
+        </div>
+    );
+}
+
 const demos = {
+    "pin-map": PinMapDemo,
+    "styled-map": StyledMapDemo,
+    "pill-navbar": PillNavbarDemo,
     sidebar: SidebarDemo,
     "app-header": AppHeaderDemo,
     breadcrumbs: BreadcrumbsDemo,

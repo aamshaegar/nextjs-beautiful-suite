@@ -53,11 +53,12 @@ const PACKAGES: Record<string, { why: string; builtIn?: boolean }> = {
   "react-dom": { why: "Portals: overlays rendered on top of the page", builtIn: true },
   "react-pdf": { why: "Draws the PDF pages (installs pdfjs-dist with it)" },
   "pdfjs-dist": { why: "PDF engine used by react-pdf (installed with it)", builtIn: true },
+  "maplibre-gl": { why: "Draws the map (copy its worker to public/maplibre/, see the component header)" },
 };
 
 /** npm packages a component imports, read from its source (import / import() / new URL("pkg/…")). */
 export function getDependencies(code: string) {
-  const specs = [...code.matchAll(/(?:from\s+|import\(\s*|new URL\(\s*)["']([^"'.][^"']*)["']/g)].map((m) => m[1]);
+  const specs = [...code.matchAll(/(?:from\s+|import\s+|import\(\s*|new URL\(\s*)["']([^"'.][^"']*)["']/g)].map((m) => m[1]);
   const names = specs
     .filter((s) => !s.startsWith("@/"))
     .map((s) => (s.startsWith("@") ? s.split("/").slice(0, 2).join("/") : s.split("/")[0]));

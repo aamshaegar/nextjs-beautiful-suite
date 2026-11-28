@@ -7,6 +7,7 @@ import { Thumb } from "./thumbs";
 // One box per category, in this order
 const GROUPS = [
     { id: "fade", title: "Fade effects", text: "Entrances, scroll reveals and cross-fades." },
+    { id: "maps", title: "Maps", text: "OpenStreetMap with custom pins and custom styles. Free tiles, no API key." },
     { id: "navigation", title: "Navigation", text: "Navbars, sidebar, app header, breadcrumbs and link styles." },
     { id: "books", title: "Books", text: "Fanned covers and a 3D flip book." },
     { id: "collections", title: "Collections", text: "Cards, grid, list and table views for your data." },
