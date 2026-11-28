@@ -6,3 +6,5 @@ export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 export const rawUrl = (path: string) => `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/${path}`;
 /** The deployed docs site, if any (e.g. https://beautiful-suite.vercel.app). */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+/** Prefix for files in public/ when the site is served under a sub-path (GitHub Pages). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

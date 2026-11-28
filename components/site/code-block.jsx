@@ -3,7 +3,6 @@ import { CopyButton } from "./copy-button";
 
 // Syntax-highlighted code box, rendered on the server at build time (no JS sent for highlighting).
 async function highlight(code, lang) {
-    "use cache";
     return codeToHtml(code, { lang, theme: "tokyo-night" });
 }
 

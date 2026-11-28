@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import FadeIn from "@/registry/beautiful/fade/fade-in";
 import Reveal from "@/registry/beautiful/fade/reveal";
@@ -33,6 +34,7 @@ import Navbar from "@/registry/beautiful/navigation/navbar";
 import StyledLink from "@/registry/beautiful/navigation/styled-link";
 import FadeComponent from "@/registry/beautiful/fade/fade-component";
 import { IMAGES } from "./sample-images";
+import { BASE_PATH } from "@/lib/site";
 
 // Named colors shown as swatches (the components accept these names, or any CSS color)
 const HEX = { blue: "#3b82f6", cyan: "#06b6d4", violet: "#8b5cf6", rose: "#f43f5e", amber: "#f59e0b", emerald: "#10b981" };
@@ -155,7 +157,7 @@ function PdfViewerDemo() {
     const close = useCallback(() => setPdf(""), []);
     return (
         <div className="w-full space-y-8 text-center">
-            <button onClick={() => setPdf("/sample.pdf")} className="rounded-lg px-5 py-2.5 font-medium text-white" style={{ background: HEX[color] ?? color }}>
+            <button onClick={() => setPdf(`${BASE_PATH}/sample.pdf`)} className="rounded-lg px-5 py-2.5 font-medium text-white" style={{ background: HEX[color] ?? color }}>
                 Open sample PDF
             </button>
             <PdfViewer src={pdf} onClose={close} color={color} />
@@ -331,7 +333,7 @@ const StatusScreenDemo = () => (
         {(color) => (
             <div className="w-full overflow-hidden rounded-xl border">
                 <StatusScreen code="404" title="Page not found" message="The page you are looking for may have moved." color={color}
-                    actions={[{ label: "Go home", href: "/" }, { label: "Components", href: "/components" }]} />
+                    linkAs={Link} actions={[{ label: "Go home", href: "/" }, { label: "Components", href: "/components" }]} />
             </div>
         )}
     </WithColor>
@@ -528,7 +530,7 @@ function PdfReaderDemo() {
                 </div>
             </div>
 
-            <PdfReader file="/sample-pages.pdf" title="Sample document" color={HEX[color] ?? color} className="h-[36rem]"
+            <PdfReader file={`${BASE_PATH}/sample-pages.pdf`} title="Sample document" color={HEX[color] ?? color} className="h-[36rem]"
                 zoom={zoom} onZoomChange={setZoom} rotation={rotation} onRotationChange={setRotation} controls={controls} />
             <ColorPicker color={color} onChange={setColor} />
         </div>

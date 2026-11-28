@@ -36,6 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground">
               Docs
             </Link>
+            <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground">
+              About
+            </Link>
             <a href="https://github.com/aamshaegar/nextjs-beautiful-suite" target="_blank" rel="noreferrer"
               className="ml-auto text-sm text-muted-foreground hover:text-foreground">
               GitHub ↗

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { components, getComponent, getSource, getUsage, getDependencies, installCommands } from "@/lib/registry";
 import { Demo } from "@/components/site/demos";
 import { CodeBlock } from "@/components/site/code-block";
@@ -53,7 +54,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
           panel: <CodeBlock title="terminal" lang="bash" lineNumbers={false} code={c.code} />,
         }))} />
         <p className="text-sm text-muted-foreground">
-          One self-contained file: it works in Next.js and Vite. See the <a href="/docs" className="text-primary underline-offset-4 hover:underline">docs</a> for setup.
+          One self-contained file: it works in Next.js and Vite. See the <Link href="/docs" className="text-primary underline-offset-4 hover:underline">docs</Link> for setup.
         </p>
       </section>
 

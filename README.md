@@ -38,7 +38,15 @@ Each component page of the docs site has these commands ready to copy, plus a **
 
 Only **PDF Reader** needs an extra package (`react-pdf`). Each component page lists its dependencies.
 
-## Run the docs site
+## Docs site
+
+Live at **https://aamshaegar.github.io/nextjs-beautiful-suite/** — published by `.github/workflows/pages.yml` on every push to `main` (static export). Install any component from there too:
+
+```bash
+npx shadcn@latest add https://aamshaegar.github.io/nextjs-beautiful-suite/r/card.json
+```
+
+## Run the docs site locally
 
 ```bash
 git clone https://github.com/aamshaegar/nextjs-beautiful-suite.git

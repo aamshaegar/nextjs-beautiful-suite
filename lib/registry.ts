@@ -14,7 +14,6 @@ export function getComponent(name: string) {
 
 /** Reads component source at build time; cached so pages prerender statically. */
 export async function getSource(item: RegistryItem) {
-  "use cache";
   return Promise.all(
     item.files.map(async (f) => ({
       path: f.path,
