@@ -13,6 +13,7 @@ const COLORS = {
 // class="dark" and data-theme="light|dark" ("auto" follows the operating system).
 //
 //   <ThemeToggle />
+//   <ThemeToggle color="white" textColor="#1d4ed8" />   // text of the selected option (default white)
 //   <ThemeToggle color="violet" labels={{ system: "System", light: "Day", dark: "Night" }} />
 
 const KEY = "theme";
@@ -36,7 +37,7 @@ const subscribe = (onChange) => {
 };
 const readTheme = () => (THEMES.includes(localStorage.getItem(KEY)) ? localStorage.getItem(KEY) : "system");
 
-export default function ThemeToggle({ color = "blue", labels = { system: "Auto", light: "Light", dark: "Dark" } }) {
+export default function ThemeToggle({ color = "blue", textColor = "white", labels = { system: "Auto", light: "Light", dark: "Dark" } }) {
     color = COLORS[color] ?? color;
     const theme = useSyncExternalStore(subscribe, readTheme, () => null);
 
@@ -51,8 +52,8 @@ export default function ThemeToggle({ color = "blue", labels = { system: "Auto",
                         role="radio"
                         aria-checked={active}
                         onClick={() => apply(value)}
-                        className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${active ? "text-white shadow" : "opacity-70 hover:opacity-100"}`}
-                        style={active ? { background: color } : undefined}>
+                        className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-300 ease-out ${active ? "shadow" : "opacity-70 hover:opacity-100"}`}
+                        style={active ? { background: color, color: textColor } : undefined}>
                         <span aria-hidden>{ICONS[value]}</span>
                         {labels[value]}
                     </button>
