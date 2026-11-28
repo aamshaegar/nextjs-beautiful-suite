@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fade-component",
+  "title": "Fade Component",
+  "description": "Page transition: every page fades in and rises slightly when it opens. Drop it in app/template.jsx (Next.js) or around your router outlet (Vite).",
+  "files": [
+    {
+      "path": "registry/beautiful/fade/fade-component.jsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Page transition: wraps a whole page so it fades in (and rises slightly) every time it opens.\n// Only opacity + translate are animated (GPU). Once visible nothing is left on the wrapper,\n// so it never affects the layout of the page inside it.\n//\n// Next.js — app/template.jsx (a template mounts again on every navigation, the layout stays still):\n//   export default function Template({ children }) {\n//       return <FadeComponent>{children}</FadeComponent>;\n//   }\n//\n// Vite + React Router — key on the path, so each page mounts again:\n//   <FadeComponent key={location.pathname}><Outlet /></FadeComponent>\n//\n//   <FadeComponent duration={500} rise={0} />     // fade only, no movement\n\nexport default function FadeComponent({ children, duration = 600, rise = 12, delay = 0, className = \"\" }) {\n    const [isVisible, setIsVisible] = useState(false);\n\n    useEffect(() => {\n        // two frames: the hidden state is painted first, so the transition always runs\n        let second = 0;\n        const first = requestAnimationFrame(() => {\n            second = requestAnimationFrame(() => setIsVisible(true));\n        });\n        return () => {\n            cancelAnimationFrame(first);\n            cancelAnimationFrame(second);\n        };\n    }, []);\n\n    return (\n        <div\n            className={className}\n            style={{\n                opacity: isVisible ? 1 : 0,\n                translate: isVisible ? \"none\" : `0 ${rise}px`,\n                transition: `opacity ${duration}ms ease-out ${delay}ms, translate ${duration}ms ease-out ${delay}ms`,\n            }}>\n            {children}\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "fade"
+  ],
+  "type": "registry:ui"
+}

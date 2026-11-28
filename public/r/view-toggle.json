@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "view-toggle",
+  "title": "View Toggle",
+  "description": "Switch between table, list and grid views.",
+  "files": [
+    {
+      "path": "registry/beautiful/controls/view-toggle.jsx",
+      "content": "\"use client\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Switch between table / list / grid views.\n//\n//   const [view, setView] = useState(\"grid\");\n//   <ViewToggle value={view} onChange={setView} color=\"blue\" />\n//   <ViewToggle value={view} onChange={setView} views={[\"list\", \"grid\"]} label=\"Change view\" />\n\nconst ICONS = {\n    table: <path d=\"M3 5h18v14H3zM3 10h18M3 15h18M9 5v14\" />,\n    list: <path d=\"M4 6h16M4 12h16M4 18h16\" />,\n    grid: <path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z\" />,\n};\n\nexport default function ViewToggle({ value, onChange, views = [\"table\", \"list\", \"grid\"], color = \"blue\", label }) {\n    color = COLORS[color] ?? color;\n    return (\n        <div className=\"flex items-center gap-2\">\n            {label && <span className=\"text-sm opacity-70\">{label}</span>}\n            <div className=\"inline-flex gap-1 rounded-xl border border-black/10 bg-black/5 p-1 dark:border-white/10 dark:bg-white/5\">\n                {views.map((view) => {\n                    const active = value === view;\n                    return (\n                        <button\n                            key={view}\n                            type=\"button\"\n                            aria-label={view}\n                            aria-pressed={active}\n                            title={view}\n                            onClick={() => onChange(view)}\n                            className={`rounded-lg p-2 transition ${active ? \"text-white shadow\" : \"opacity-60 hover:opacity-100\"}`}\n                            style={active ? { background: color } : undefined}>\n                            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" className=\"h-4 w-4\">{ICONS[view]}</svg>\n                        </button>\n                    );\n                })}\n            </div>\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clock-badge",
+  "title": "Clock Badge",
+  "description": "A live date and time pill, in any locale.",
+  "files": [
+    {
+      "path": "registry/beautiful/content/clock-badge.jsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Date + time pill (\"Sat 15 Nov  18:42\"). Rendered after mount only,\n// so the server (other time zone) and the browser never disagree.\n//\n//   <ClockBadge />\n//   <ClockBadge locale=\"it-IT\" color=\"emerald\" />\n\nexport default function ClockBadge({ locale, color = \"blue\", className = \"\" }) {\n    color = COLORS[color] ?? color;\n    const [now, setNow] = useState(null);\n\n    useEffect(() => {\n        const tick = () => setNow(new Date());\n        tick();\n        const id = setInterval(tick, 15_000);\n        return () => clearInterval(id);\n    }, []);\n\n    return (\n        <div\n            className={`inline-flex h-9 min-w-40 items-center justify-center gap-3 rounded-lg px-4 text-sm font-medium whitespace-nowrap text-white shadow-lg backdrop-blur ${className}`}\n            style={{ background: `color-mix(in oklab, ${color} 80%, transparent)` }}>\n            {now ? (\n                <>\n                    <time dateTime={now.toISOString()}>\n                        {now.toLocaleDateString(locale, { weekday: \"short\", day: \"numeric\", month: \"short\" })}\n                    </time>\n                    <span className=\"h-4 w-px bg-white/40\" />\n                    <span className=\"tabular-nums\">{now.toLocaleTimeString(locale, { hour: \"2-digit\", minute: \"2-digit\" })}</span>\n                </>\n            ) : (\n                <span className=\"opacity-0\">—</span>\n            )}\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "content"
+  ],
+  "type": "registry:ui"
+}

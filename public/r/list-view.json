@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-view",
+  "title": "List View",
+  "description": "A vertical list whose rows fade and slide in one after another.",
+  "files": [
+    {
+      "path": "registry/beautiful/collections/list-view.jsx",
+      "content": "\"use client\";\n\nimport { Children, useEffect, useState } from \"react\";\n\n// Vertical list whose rows fade and slide in one after another.\n//\n//   <ListView>\n//       {items.map((item) => <Card key={item.id} layout=\"list\" {...item} />)}\n//   </ListView>\n\nexport default function ListView({ children, stagger = 60, className = \"\" }) {\n    const [isVisible, setIsVisible] = useState(false);\n    useEffect(() => {\n        const id = requestAnimationFrame(() => requestAnimationFrame(() => setIsVisible(true)));\n        return () => cancelAnimationFrame(id);\n    }, []);\n\n    return (\n        <div className={`flex flex-col gap-4 ${className}`}>\n            {Children.map(children, (child, i) => (\n                <div style={{\n                    opacity: isVisible ? 1 : 0,\n                    transform: isVisible ? \"none\" : \"translateX(-12px)\",\n                    transition: `opacity 400ms ease-out ${i * stagger}ms, transform 400ms ease-out ${i * stagger}ms`,\n                }}>\n                    {child}\n                </div>\n            ))}\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "collections"
+  ],
+  "type": "registry:ui"
+}

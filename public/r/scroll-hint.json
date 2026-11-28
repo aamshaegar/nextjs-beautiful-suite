@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-hint",
+  "title": "Scroll Hint",
+  "description": "A floating, colorable “scroll down” arrow that fades in only when there is more page below.",
+  "files": [
+    {
+      "path": "registry/beautiful/fade/scroll-hint.jsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Floating \"scroll down\" arrow. Fades in only when the page has more content below,\n// fades out as soon as the visitor starts scrolling.\n//\n//   <ScrollHint color=\"blue\" />\n\nexport default function ScrollHint({ color = \"blue\", label = \"Scroll down\" }) {\n    color = COLORS[color] ?? color;\n    const [isVisible, setIsVisible] = useState(false);\n\n    useEffect(() => {\n        const update = () => {\n            const moreBelow = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) > 120;\n            setIsVisible(moreBelow && window.scrollY < 80);\n        };\n        update();\n        window.addEventListener(\"scroll\", update, { passive: true });\n        window.addEventListener(\"resize\", update);\n        return () => {\n            window.removeEventListener(\"scroll\", update);\n            window.removeEventListener(\"resize\", update);\n        };\n    }, []);\n\n    return (\n        <button\n            type=\"button\"\n            aria-label={label}\n            title={label}\n            onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: \"smooth\" })}\n            className={`fixed bottom-6 left-1/2 z-40 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-lg transition-opacity duration-300 ${isVisible ? \"opacity-100\" : \"pointer-events-none opacity-0\"}`}\n            style={{ background: color }}>\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" className=\"h-7 w-7 animate-bounce\">\n                <path d=\"m6 9 6 6 6-6\" />\n            </svg>\n        </button>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "fade"
+  ],
+  "type": "registry:ui"
+}

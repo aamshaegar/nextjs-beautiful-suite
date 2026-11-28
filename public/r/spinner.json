@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "A colorable loading spinner in two styles (ring, glow), plus a PageSpinner centred on screen.",
+  "files": [
+    {
+      "path": "registry/beautiful/feedback/spinner.jsx",
+      "content": "// Loading indicator.\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n//\n//   <Spinner />\n//   <Spinner color=\"rose\" size={48} />\n//   <Spinner variant=\"glow\" color=\"sky\" />    // gradient ring with a pulsing core\n//   <PageSpinner />                            // fixed, always at the centre of the screen\n\nexport default function Spinner({ variant = \"ring\", color = \"blue\", size = 32, label = \"Loading\", className = \"\" }) {\n    color = COLORS[color] ?? color;\n\n    if (variant === \"glow\") {\n        const ring = Math.max(4, size / 10);\n        return (\n            <span role=\"status\" aria-label={label} className={`relative inline-block ${className}`}\n                style={{ width: size, height: size, filter: `drop-shadow(0 8px 18px color-mix(in oklab, ${color} 40%, transparent))` }}>\n                {/* gradient ring with a transparent tail */}\n                <span className=\"absolute inset-0 animate-spin rounded-full\"\n                    style={{\n                        animationDuration: \"0.9s\",\n                        background: `conic-gradient(from 0deg, transparent, color-mix(in oklab, ${color} 50%, white) 120deg, ${color} 300deg)`,\n                        mask: `radial-gradient(farthest-side, transparent calc(100% - ${ring + 1}px), #000 calc(100% - ${ring}px))`,\n                    }} />\n                {/* soft pulsing core */}\n                <span className=\"absolute inset-[32%] animate-pulse rounded-full\"\n                    style={{\n                        background: `radial-gradient(circle at 35% 35%, color-mix(in oklab, ${color} 45%, white), ${color})`,\n                        boxShadow: `0 0 14px color-mix(in oklab, ${color} 60%, transparent)`,\n                    }} />\n            </span>\n        );\n    }\n\n    return (\n        <span role=\"status\" aria-label={label} className={`inline-block animate-spin rounded-full ${className}`}\n            style={{\n                width: size,\n                height: size,\n                border: `${Math.max(2, size / 10)}px solid color-mix(in oklab, ${color} 20%, transparent)`,\n                borderTopColor: color,\n            }} />\n    );\n}\n\nexport function PageSpinner({ variant = \"glow\", size = 72, ...props }) {\n    return (\n        <div className=\"pointer-events-none fixed inset-0 z-50 flex items-center justify-center\">\n            <Spinner variant={variant} size={size} {...props} />\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

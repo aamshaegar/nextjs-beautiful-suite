@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fade-in",
+  "title": "Fade In",
+  "description": "Fades content in on mount, from any direction, with an optional color veil. Use it in app/template.jsx for page transitions.",
+  "files": [
+    {
+      "path": "registry/beautiful/fade/fade-in.jsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Fades its content in on mount. Use it in app/template.jsx to fade every page in.\n//\n//   <FadeIn>…</FadeIn>\n//   <FadeIn direction=\"up\" delay={200} color=\"blue\">…</FadeIn>\n//\n// direction: \"none\" | \"up\" | \"down\" | \"left\" | \"right\" | \"zoom\"\n// color:     any CSS color — the content appears out of a veil of that color\n\nconst START = {\n    none: \"none\",\n    up: \"translateY(16px)\",\n    down: \"translateY(-16px)\",\n    left: \"translateX(16px)\",\n    right: \"translateX(-16px)\",\n    zoom: \"scale(0.95)\",\n};\n\nexport default function FadeIn({ children, direction = \"up\", duration = 700, delay = 0, color, className = \"\" }) {\n    color = COLORS[color] ?? color;\n    const [isVisible, setIsVisible] = useState(false);\n\n    useEffect(() => {\n        // two frames: the hidden state is painted first, so the transition always runs\n        let second = 0;\n        const first = requestAnimationFrame(() => {\n            second = requestAnimationFrame(() => setIsVisible(true));\n        });\n        return () => {\n            cancelAnimationFrame(first);\n            cancelAnimationFrame(second);\n        };\n    }, []);\n\n    const transition = `opacity ${duration}ms ease-out ${delay}ms, transform ${duration}ms ease-out ${delay}ms`;\n\n    return (\n        <div\n            className={`relative ${className}`}\n            style={{\n                opacity: isVisible || color ? 1 : 0,\n                transform: isVisible ? \"none\" : START[direction],\n                transition,\n            }}>\n            {children}\n            {color && (\n                <div\n                    aria-hidden\n                    className=\"pointer-events-none absolute inset-0 rounded-[inherit]\"\n                    style={{ background: color, opacity: isVisible ? 0 : 1, transition }}\n                />\n            )}\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "fade"
+  ],
+  "type": "registry:ui"
+}

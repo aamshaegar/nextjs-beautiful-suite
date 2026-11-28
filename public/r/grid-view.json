@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-view",
+  "title": "Grid View",
+  "description": "A responsive grid whose items fade and rise in one after another.",
+  "files": [
+    {
+      "path": "registry/beautiful/collections/grid-view.jsx",
+      "content": "\"use client\";\n\nimport { Children, useEffect, useState } from \"react\";\n\n// Responsive grid whose items fade and rise in one after another.\n//\n//   <GridView columns={3}>\n//       {items.map((item) => <Card key={item.id} {...item} />)}\n//   </GridView>\n\nconst COLUMNS = { 1: \"\", 2: \"sm:grid-cols-2\", 3: \"sm:grid-cols-2 lg:grid-cols-3\", 4: \"sm:grid-cols-2 lg:grid-cols-4\" };\n\nexport default function GridView({ children, columns = 3, stagger = 60, className = \"\" }) {\n    const [isVisible, setIsVisible] = useState(false);\n    useEffect(() => {\n        const id = requestAnimationFrame(() => requestAnimationFrame(() => setIsVisible(true)));\n        return () => cancelAnimationFrame(id);\n    }, []);\n\n    return (\n        <div className={`grid grid-cols-1 gap-4 ${COLUMNS[columns]} ${className}`}>\n            {Children.map(children, (child, i) => (\n                <div style={{\n                    opacity: isVisible ? 1 : 0,\n                    transform: isVisible ? \"none\" : \"translateY(12px)\",\n                    transition: `opacity 400ms ease-out ${i * stagger}ms, transform 400ms ease-out ${i * stagger}ms`,\n                }}>\n                    {child}\n                </div>\n            ))}\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "collections"
+  ],
+  "type": "registry:ui"
+}

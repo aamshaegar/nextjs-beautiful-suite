@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "crossfade-image",
+  "title": "Crossfade Image",
+  "description": "An image that cross-fades smoothly whenever its src changes, over a colorable backdrop.",
+  "files": [
+    {
+      "path": "registry/beautiful/fade/crossfade-image.jsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// An image that cross-fades smoothly whenever `src` changes.\n// The new image is loaded first, then faded in on top of the old one.\n//\n//   <CrossfadeImage src={images[i]} color=\"#0f172a\" className=\"h-64 w-full rounded-xl\" />\n//\n// color: any CSS color shown behind the images (also while the first one loads)\n\nexport default function CrossfadeImage({ src, alt = \"\", duration = 1200, color = \"transparent\", className = \"\" }) {\n    color = COLORS[color] ?? color;\n    const [current, setCurrent] = useState(src);\n    const [previous, setPrevious] = useState(null);\n    const [isVisible, setIsVisible] = useState(true);\n\n    useEffect(() => {\n        if (src === current) return;\n        const img = new Image();\n        img.src = src;\n        img.onload = () => {\n            setPrevious(current);\n            setCurrent(src);\n            setIsVisible(false);\n            requestAnimationFrame(() => requestAnimationFrame(() => setIsVisible(true)));\n        };\n        // eslint-disable-next-line react-hooks/exhaustive-deps\n    }, [src]);\n\n    return (\n        <div className={`relative overflow-hidden ${className}`} style={{ background: color }}>\n            {previous && (\n                // eslint-disable-next-line @next/next/no-img-element\n                <img src={previous} alt=\"\" aria-hidden className=\"absolute inset-0 h-full w-full object-cover\" />\n            )}\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img\n                key={current}\n                src={current}\n                alt={alt}\n                className=\"absolute inset-0 h-full w-full object-cover\"\n                style={{ opacity: isVisible ? 1 : 0, transition: `opacity ${duration}ms ease-in-out` }}\n            />\n        </div>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "fade"
+  ],
+  "type": "registry:ui"
+}

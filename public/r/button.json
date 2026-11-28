@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "A button with solid, gradient, soft, outline and ghost styles, in any color.",
+  "files": [
+    {
+      "path": "registry/beautiful/ui/button.jsx",
+      "content": "// Button with five styles, three sizes and any color.\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n//\n//   <Button>Save</Button>\n//   <Button variant=\"gradient\" color=\"violet\" size=\"lg\">Get started</Button>\n//   <Button variant=\"outline\" color=\"#f43f5e\">Delete</Button>\n//\n// variant: \"solid\" | \"gradient\" | \"soft\" | \"outline\" | \"ghost\"\n// size:    \"sm\" | \"md\" | \"lg\"\n\nconst VARIANTS = {\n    solid: \"bg-(--btn) text-white shadow-sm hover:brightness-110\",\n    gradient: \"bg-linear-to-r from-(--btn) to-[color-mix(in_oklab,var(--btn)_55%,white)] text-white shadow-lg shadow-[color-mix(in_oklab,var(--btn)_35%,transparent)] hover:brightness-110\",\n    soft: \"bg-[color-mix(in_oklab,var(--btn)_15%,transparent)] text-(--btn) hover:bg-[color-mix(in_oklab,var(--btn)_25%,transparent)]\",\n    outline: \"border border-(--btn) text-(--btn) hover:bg-[color-mix(in_oklab,var(--btn)_12%,transparent)]\",\n    ghost: \"text-(--btn) hover:bg-[color-mix(in_oklab,var(--btn)_12%,transparent)]\",\n};\n\nconst SIZES = {\n    sm: \"h-8 px-3 text-xs\",\n    md: \"h-10 px-4 text-sm\",\n    lg: \"h-12 px-6 text-base\",\n};\n\nexport function Button({ variant = \"solid\", size = \"md\", color = \"blue\", className = \"\", style = {}, ...props }) {\n    color = COLORS[color] ?? color;\n    return (\n        <button\n            className={`inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--btn) active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}\n            style={{ \"--btn\": color, ...style }}\n            {...props}\n        />\n    );\n}\n\nexport default Button;\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "base"
+  ],
+  "type": "registry:ui"
+}

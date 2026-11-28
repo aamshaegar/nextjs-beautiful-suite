@@ -1,0 +1,475 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "beautiful-suite",
+  "homepage": "https://github.com/aamshaegar/nextjs-beautiful-suite",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button with solid, gradient, soft, outline and ghost styles, in any color.",
+      "files": [
+        {
+          "path": "registry/beautiful/ui/button.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base"
+      ]
+    },
+    {
+      "name": "fade-component",
+      "type": "registry:ui",
+      "title": "Fade Component",
+      "description": "Page transition: every page fades in and rises slightly when it opens. Drop it in app/template.jsx (Next.js) or around your router outlet (Vite).",
+      "categories": [
+        "fade"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/fade/fade-component.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fade-in",
+      "type": "registry:ui",
+      "title": "Fade In",
+      "description": "Fades content in on mount, from any direction, with an optional color veil. Use it in app/template.jsx for page transitions.",
+      "categories": [
+        "fade"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/fade/fade-in.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "Fades and slides content in the first time it scrolls into view. Optional color veil.",
+      "categories": [
+        "fade"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/fade/reveal.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "crossfade-image",
+      "type": "registry:ui",
+      "title": "Crossfade Image",
+      "description": "An image that cross-fades smoothly whenever its src changes, over a colorable backdrop.",
+      "categories": [
+        "fade"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/fade/crossfade-image.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-hint",
+      "type": "registry:ui",
+      "title": "Scroll Hint",
+      "description": "A floating, colorable \u201cscroll down\u201d arrow that fades in only when there is more page below.",
+      "categories": [
+        "fade"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/fade/scroll-hint.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A colorable loading spinner in two styles (ring, glow), plus a PageSpinner centred on screen.",
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/feedback/spinner.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pdf-viewer",
+      "type": "registry:ui",
+      "title": "PDF Viewer",
+      "description": "A modal PDF viewer that fades in over the page, with open, download and close actions.",
+      "categories": [
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/pdf-viewer.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner",
+      "type": "registry:ui",
+      "title": "Cookie Banner",
+      "description": "An informative cookie banner that slides in at the bottom and remembers when it was accepted.",
+      "categories": [
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/cookie-banner.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auto-accordion",
+      "type": "registry:ui",
+      "title": "Auto Accordion",
+      "description": "An accordion that opens the next card by itself, with a progress bar. Pauses on hover.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/auto-accordion.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-slideshow",
+      "type": "registry:ui",
+      "title": "Image Slideshow",
+      "description": "A cross-fading slideshow with arrows, dots and captions. Pauses on hover.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/image-slideshow.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-lightbox",
+      "type": "registry:ui",
+      "title": "Image Lightbox",
+      "description": "A full-screen image viewer with keyboard, arrows, thumbnails, swipe and click-to-zoom.",
+      "categories": [
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/image-lightbox.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pwa-install-prompt",
+      "type": "registry:ui",
+      "title": "PWA Install Prompt",
+      "description": "A banner on smartphones that offers to install the site as an app (Android dialog, iPhone instructions).",
+      "categories": [
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/pwa-install-prompt.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "session-watcher",
+      "type": "registry:ui",
+      "title": "Session Watcher",
+      "description": "Checks the user's session in the background and shows a dialog when it has expired.",
+      "categories": [
+        "overlay"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/session-watcher.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "An Auto / Light / Dark switch, saved in the browser and applied to the page.",
+      "categories": [
+        "controls"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/controls/theme-toggle.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "view-toggle",
+      "type": "registry:ui",
+      "title": "View Toggle",
+      "description": "Switch between table, list and grid views.",
+      "categories": [
+        "controls"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/controls/view-toggle.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clock-badge",
+      "type": "registry:ui",
+      "title": "Clock Badge",
+      "description": "A live date and time pill, in any locale.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/clock-badge.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:ui",
+      "title": "FAQ",
+      "description": "Questions and answers with smooth open/close, optionally grouped in categories.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/faq.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-cards",
+      "type": "registry:ui",
+      "title": "Video Cards",
+      "description": "YouTube and link cards with thumbnail, play button and call to action.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/video-cards.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:ui",
+      "title": "Team Grid",
+      "description": "Team member cards that open a dialog with bio and links.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/team-grid.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-screen",
+      "type": "registry:ui",
+      "title": "Status Screen",
+      "description": "A full-page screen for 404, errors, login required or coming soon.",
+      "categories": [
+        "pages"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/pages/status-screen.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-card",
+      "type": "registry:ui",
+      "title": "Status Card",
+      "description": "A centred card for sign-in / sign-out / please-wait screens, with loading dots.",
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/feedback/status-card.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A content card with cover, title, description with read-more, tags, meta and actions \u2014 vertical or horizontal.",
+      "categories": [
+        "collections"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/collections/card.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid-view",
+      "type": "registry:ui",
+      "title": "Grid View",
+      "description": "A responsive grid whose items fade and rise in one after another.",
+      "categories": [
+        "collections"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/collections/grid-view.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list-view",
+      "type": "registry:ui",
+      "title": "List View",
+      "description": "A vertical list whose rows fade and slide in one after another.",
+      "categories": [
+        "collections"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/collections/list-view.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-view",
+      "type": "registry:ui",
+      "title": "Table View",
+      "description": "A table with colored header, hover rows and expandable details.",
+      "categories": [
+        "collections"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/collections/table-view.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-fan",
+      "type": "registry:ui",
+      "title": "Card Fan",
+      "description": "Cards or books that spring in and fan out \u2014 fan, arc, stack, cascade or spread layouts, any number of items, hover effects.",
+      "categories": [
+        "books"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/books/card-fan.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flip-book",
+      "type": "registry:ui",
+      "title": "Flip Book",
+      "description": "A book that opens from its cover and turns its pages in 3D. Pure CSS, images or any content as pages.",
+      "categories": [
+        "books"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/books/flip-book.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pdf-reader",
+      "type": "registry:ui",
+      "title": "PDF Reader",
+      "description": "Reads a PDF page by page: drag to move, zoom, rotate, page field and arrows, loading and error states.",
+      "categories": [
+        "overlay"
+      ],
+      "dependencies": [
+        "react-pdf"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/overlay/pdf-reader.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "A responsive navigation bar: hover pill, growing underline on the current page, dropdowns, animated mobile menu. Solid, gradient, glass or slanted.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/navbar.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "styled-link",
+      "type": "registry:ui",
+      "title": "Styled Link",
+      "description": "Text links with animated hover styles: underline, centre underline, highlight, arrow, pill or button.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/styled-link.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

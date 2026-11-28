@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CodeBlock } from "@/components/site/code-block";
+import { GITHUB_URL, rawUrl } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Getting started" };
+
+export default function DocsHome() {
+  return (
+    <>
+      <h1>Getting started</h1>
+      <p>
+        Beautiful Suite is a set of copy-paste React components. Each component is <strong>one self-contained
+        <code>.jsx</code> file</strong>: no shared helpers, no theme provider, no animation library. You download
+        only the components you need and they become your code.
+      </p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>React 19</strong></li>
+        <li><strong>Tailwind CSS v4</strong> (the color classes use v4 syntax such as <code>bg-(--color)</code>)</li>
+        <li>Only the <Link href="/components/pdf-reader">PDF Reader</Link> needs an extra package: <code>react-pdf</code>.</li>
+      </ul>
+      <p>
+        Works with <Link href="/docs/nextjs">Next.js</Link> (App Router) and <Link href="/docs/vite">Vite</Link>.
+      </p>
+
+      <h2>Download one component</h2>
+      <p>Every component page has a <strong>Download</strong> button and three ready-to-copy commands.</p>
+
+      <h3>1 · curl (no setup)</h3>
+      <p>Saves the file straight from GitHub into your project:</p>
+      <CodeBlock title="terminal" lang="bash" lineNumbers={false}
+        code={`mkdir -p components/ui\ncurl -o components/ui/card.jsx ${rawUrl("registry/beautiful/collections/card.jsx")}`} />
+
+      <h3>2 · shadcn CLI from GitHub</h3>
+      <p>Downloads the file <em>and</em> installs the npm packages it needs. The project needs a <code>components.json</code> (run <code>npx shadcn@latest init</code> once).</p>
+      <CodeBlock title="terminal" lang="bash" lineNumbers={false}
+        code={`npx shadcn@latest add ${rawUrl("public/r/card.json")}`} />
+
+      <h3>3 · Clone everything</h3>
+      <CodeBlock title="terminal" lang="bash" lineNumbers={false}
+        code={`git clone ${GITHUB_URL}.git\ncd nextjs-beautiful-suite\nnpm install\nnpm run dev`} />
+
+      <h2>Colors</h2>
+      <p>Every component takes a <code>color</code> prop: one of the named colors, or any CSS color.</p>
+      <CodeBlock title="example.jsx" lineNumbers={false} code={`<Button color="violet">Named color</Button>
+<Button color="#ff0066">Hex</Button>
+<Button color="var(--brand)">CSS variable</Button>
+
+// names: blue sky cyan teal emerald lime amber orange red rose pink violet indigo slate stone`} />
+      <p>The list lives at the top of each file (<code>const COLORS = …</code>): edit it to add your brand colors.</p>
+    </>
+  );
+}
