@@ -7,13 +7,13 @@ import { Thumb } from "./thumbs";
 // One box per category, in this order
 const GROUPS = [
     { id: "fade", title: "Fade effects", text: "Entrances, scroll reveals and cross-fades." },
-    { id: "navigation", title: "Navigation", text: "Navbars and link styles." },
+    { id: "navigation", title: "Navigation", text: "Navbars, sidebar, app header, breadcrumbs and link styles." },
     { id: "books", title: "Books", text: "Fanned covers and a 3D flip book." },
     { id: "collections", title: "Collections", text: "Cards, grid, list and table views for your data." },
     { id: "content", title: "Content", text: "Accordions, slideshows, FAQs, cards and widgets." },
     { id: "controls", title: "Controls", text: "Toggles and switches." },
     { id: "overlay", title: "Overlays", text: "Modals, viewers and banners on top of the page." },
-    { id: "feedback", title: "Feedback", text: "Loading and status states." },
+    { id: "feedback", title: "Feedback", text: "Loading, status, badges and tooltips." },
     { id: "pages", title: "Pages", text: "Whole-page screens: 404, errors, coming soon." },
     { id: "base", title: "Base", text: "Building blocks." },
 ];

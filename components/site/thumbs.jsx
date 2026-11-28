@@ -11,6 +11,8 @@ import ClockBadge from "@/registry/beautiful/content/clock-badge";
 import StatusCard from "@/registry/beautiful/feedback/status-card";
 import CardFan from "@/registry/beautiful/books/card-fan";
 import FlipBook from "@/registry/beautiful/books/flip-book";
+import NotificationBadge from "@/registry/beautiful/feedback/notification-badge";
+import SpinningRings from "@/registry/beautiful/content/spinning-rings";
 import { IMAGES } from "./sample-images";
 
 // Small looping previews (like a gif) for the components catalog.
@@ -522,7 +524,115 @@ function FadeComponentThumb() {
     );
 }
 
+// the active pill moves down the menu
+function SidebarThumb() {
+    const [active, setActive] = useState(0);
+    useEffect(() => {
+        const id = setInterval(() => setActive((i) => (i + 1) % 4), 1100);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="flex h-28 w-44 overflow-hidden rounded-md bg-white shadow-lg">
+            <div className="w-24 space-y-1 border-r border-neutral-100 p-1.5">
+                <div className="mb-2 flex items-center gap-1"><span className="h-4 w-4 rounded bg-blue-100" /><span className="h-1.5 w-10 rounded bg-neutral-400" /></div>
+                {[0, 1, 2, 3].map((i) => (
+                    <div key={i} className="flex items-center gap-1 rounded px-1 py-1 transition-colors duration-300" style={{ background: active === i ? "#dbeafe" : undefined }}>
+                        <span className="h-2 w-2 rounded-sm" style={{ background: active === i ? "#3b82f6" : "#d4d4d4" }} />
+                        <span className="h-1 flex-1 rounded" style={{ background: active === i ? "#3b82f6" : "#e5e5e5" }} />
+                    </div>
+                ))}
+            </div>
+            <div className="flex-1 bg-neutral-50" />
+        </div>
+    );
+}
+
+function AppHeaderThumb() {
+    const [n, setN] = useState(1);
+    useEffect(() => {
+        const id = setInterval(() => setN((v) => (v % 9) + 1), 900);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="w-48 overflow-hidden rounded-md bg-white shadow-lg">
+            <div className="flex items-center gap-1.5 border-b border-neutral-100 px-2 py-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded bg-indigo-100 text-[9px]">📄</span>
+                <div className="space-y-1"><div className="h-1 w-8 rounded bg-neutral-300" /><div className="h-1.5 w-14 rounded bg-neutral-500" /></div>
+                <span className="relative ml-auto text-xs">🔔<span className="absolute -top-1.5 -right-2 flex h-3 min-w-3 items-center justify-center rounded-full bg-indigo-500 px-0.5 text-[7px] font-bold text-white">{n}</span></span>
+                <span className="ml-2 h-4 w-4 rounded-full bg-indigo-500" />
+            </div>
+            <div className="h-12 bg-neutral-50" />
+        </div>
+    );
+}
+
+const BreadcrumbsThumb = () => (
+    <div className="flex items-center gap-1 text-[11px]">
+        <span className="opacity-60">Home</span><span className="opacity-30">/</span><span className="opacity-60">Projects</span><span className="opacity-30">/</span>
+        <span className="rounded bg-blue-500/15 px-1.5 py-0.5 font-semibold text-blue-500">Settings</span>
+    </div>
+);
+
+function NotificationBadgeThumb() {
+    const [n, setN] = useState(3);
+    useEffect(() => {
+        const id = setInterval(() => setN((v) => (v % 12) + 1), 1000);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="flex items-center gap-6">
+            <NotificationBadge count={n} />
+            <NotificationBadge count={n} variant="bubble"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-lg">🔔</span></NotificationBadge>
+            <NotificationBadge count={1} variant="dot" color="emerald" />
+        </div>
+    );
+}
+
+function InfoTooltipThumb() {
+    const [on, setOn] = useState(false);
+    useEffect(() => {
+        const id = setInterval(() => setOn((v) => !v), 1400);
+        return () => clearInterval(id);
+    }, []);
+    return (
+        <div className="relative flex flex-col items-center pt-10">
+            <span className={`absolute top-0 w-32 rounded-md border-t-2 border-violet-500 bg-white px-2 py-1.5 shadow-lg transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0"}`}>
+                <span className="block h-1.5 w-24 rounded bg-neutral-300" /><span className="mt-1 block h-1.5 w-16 rounded bg-neutral-200" />
+            </span>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-500 font-serif text-xs font-bold text-white italic">i</span>
+        </div>
+    );
+}
+
+const SpinningRingsThumb = () => (
+    <div className="relative h-28 w-44 overflow-hidden rounded-md" style={{ background: "linear-gradient(135deg, #1e1b4b, #4338ca)" }}>
+        <SpinningRings size={150} speed={20} opacity={0.3} />
+    </div>
+);
+
+const StepsThumb = () => (
+    <Loop every={3000}>
+        {() => (
+            <div className="flex items-center gap-1">
+                {[1, 2, 3].map((n, i) => (
+                    <FadeIn key={n} delay={i * 300} duration={500} className="flex items-center gap-1">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-500 text-xs font-bold text-white">{n}</span>
+                        {n < 3 && <span className="h-0.5 w-8 rounded bg-indigo-400/60" />}
+                    </FadeIn>
+                ))}
+            </div>
+        )}
+    </Loop>
+);
+
 const thumbs = {
+    sidebar: SidebarThumb,
+    "app-header": AppHeaderThumb,
+    breadcrumbs: BreadcrumbsThumb,
+    "notification-badge": NotificationBadgeThumb,
+    "info-tooltip": InfoTooltipThumb,
+    "spinning-rings": SpinningRingsThumb,
+    steps: StepsThumb,
     "fade-component": FadeComponentThumb,
     navbar: NavbarThumb,
     "styled-link": StyledLinkThumb,

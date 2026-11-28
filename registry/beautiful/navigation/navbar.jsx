@@ -13,7 +13,8 @@ const COLORS = {
 //  - desktop: soft pill on hover, the current page marked by an underline that grows from the centre,
 //    dropdown menus for links with `children`;
 //  - phones: burger button, the panel slides down and its items follow one after another (Esc closes it);
-//  - `variant`: "solid" | "gradient" | "glass" (turns to blurred glass when the page scrolls) | "slanted" (angled end block).
+//  - `variant`: "solid" | "gradient" | "glass" (turns to blurred glass when the page scrolls) | "slanted" (angled end block)
+//               | "floating" (rounded see-through pill that floats over the page) | "light" (white bar, colored text).
 //
 //   <Navbar
 //       brand={<b>My Site</b>}
@@ -35,7 +36,12 @@ const BACKGROUNDS = {
     gradient: (c) => ({ background: `linear-gradient(90deg, color-mix(in oklab, ${c} 35%, black), color-mix(in oklab, ${c} 70%, black), ${c})` }),
     glass: (c) => ({ background: c }),
     slanted: (c) => ({ background: `linear-gradient(90deg, color-mix(in oklab, ${c} 30%, black), color-mix(in oklab, ${c} 55%, black))` }),
+    floating: () => ({ background: "rgb(255 255 255 / 0.8)", backdropFilter: "blur(12px)" }),
+    light: () => ({ background: "white" }),
 };
+
+// light variants: dark text on a white bar, the color goes to hover / current page
+const LIGHT = ["floating", "light"];
 
 export default function Navbar({
     brand, links = [], actions, active, color = "blue", variant = "solid",
@@ -74,19 +80,27 @@ export default function Navbar({
     }, [open]);
 
     const glassy = variant === "glass" && scrolled;
-    const linkClass = "relative rounded-md px-3 py-1.5 text-[15px] font-medium text-white/80 transition-colors duration-200 hover:bg-white/12 hover:text-white";
+    const light = LIGHT.includes(variant);
+    const floating = variant === "floating";
+    const linkClass = light
+        ? `relative ${floating ? "rounded-full px-4" : "rounded-md px-3"} py-1.5 text-[15px] font-medium text-neutral-700 transition-colors duration-200 hover:bg-(--nav) hover:text-white`
+        : "relative rounded-md px-3 py-1.5 text-[15px] font-medium text-white/80 transition-colors duration-200 hover:bg-white/12 hover:text-white";
     const underline = (on) => (
-        <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-center rounded-full bg-white transition-transform duration-300"
+        <span aria-hidden className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-center rounded-full transition-transform duration-300 ${light ? "bg-(--nav)" : "bg-white"}`}
             style={{ transform: on ? "scaleX(1)" : "scaleX(0)" }} />
     );
 
     return (
-        <header ref={bar} className={`${sticky ? "sticky top-0" : "relative"} z-40 w-full text-white transition-all duration-300 ${className}`}
-            style={glassy
-                ? { background: `color-mix(in oklab, ${color} 18%, transparent)`, backdropFilter: "blur(16px)", boxShadow: "0 1px 0 rgb(255 255 255 / 0.1)" }
-                : { ...BACKGROUNDS[variant](color), boxShadow: "0 8px 24px -12px rgb(0 0 0 / 0.5)" }}>
-            <nav className="mx-auto flex h-16 max-w-6xl items-stretch gap-4 px-4">
-                <div className="flex items-center text-lg font-bold">{brand}</div>
+        <header ref={bar} className={`${sticky ? "sticky top-0" : "relative"} z-40 w-full transition-all duration-300 ${light ? "text-neutral-800" : "text-white"} ${floating ? "px-3 pt-4" : ""} ${className}`}
+            style={{
+                "--nav": color,
+                ...(floating ? {} : glassy
+                    ? { background: `color-mix(in oklab, ${color} 18%, transparent)`, backdropFilter: "blur(16px)", boxShadow: "0 1px 0 rgb(255 255 255 / 0.1)" }
+                    : { ...BACKGROUNDS[variant](color), boxShadow: light ? "0 1px 0 rgb(0 0 0 / 0.08)" : "0 8px 24px -12px rgb(0 0 0 / 0.5)" }),
+            }}>
+            <nav className={`mx-auto flex items-stretch gap-4 px-4 ${floating ? "h-14 max-w-4xl rounded-full border border-black/10 shadow-lg shadow-black/10" : "h-16 max-w-6xl"}`}
+                style={floating ? BACKGROUNDS.floating() : undefined}>
+                <div className="flex items-center text-lg font-bold" style={light ? { color } : undefined}>{brand}</div>
 
                 {/* desktop links */}
                 <ul className="hidden flex-1 items-center gap-1 md:flex">
@@ -96,7 +110,7 @@ export default function Navbar({
                                 <>
                                     <button type="button" aria-expanded={dropdown === link.label}
                                         onClick={() => setDropdown(dropdown === link.label ? null : link.label)}
-                                        className={`${linkClass} flex items-center gap-1 ${dropdown === link.label ? "bg-white/12 text-white" : ""}`}>
+                                        className={`${linkClass} flex items-center gap-1 ${dropdown === link.label ? (light ? "bg-(--nav) text-white" : "bg-white/12 text-white") : ""}`}>
                                         {link.label}
                                         <span className={`text-xs transition-transform duration-300 ${dropdown === link.label ? "rotate-180" : ""}`}>▾</span>
                                         {underline(link.children.some((c) => isActive(c.href)))}
@@ -115,7 +129,7 @@ export default function Navbar({
                                 </>
                             ) : (
                                 <LinkTag {...linkTo(link.href)} aria-current={isActive(link.href) ? "page" : undefined}
-                                    className={`${linkClass} block ${isActive(link.href) ? "text-white" : ""}`}>
+                                    className={`${linkClass} block ${isActive(link.href) ? (light ? "text-(--nav)" : "text-white") : ""}`}>
                                     {link.label}
                                     {underline(isActive(link.href))}
                                 </LinkTag>
@@ -129,14 +143,14 @@ export default function Navbar({
                     style={variant === "slanted" ? { background: color } : undefined}>
                     {actions && <div className="hidden items-center gap-2 md:flex">{actions}</div>}
                     <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
-                        className="flex h-11 w-11 items-center justify-center rounded-lg transition hover:bg-white/12 md:hidden">
+                        className={`flex h-11 w-11 items-center justify-center rounded-lg transition md:hidden ${light ? "hover:bg-black/5" : "hover:bg-white/12"}`}>
                         <span className={`text-2xl leading-none transition-transform duration-300 ${open ? "rotate-90" : ""}`}>{open ? "✕" : "☰"}</span>
                     </button>
                 </div>
             </nav>
 
             {/* mobile panel: slides down, then the items follow one after another */}
-            <div className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 pb-4 shadow-2xl transition duration-300 md:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
+            <div className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 pb-4 text-white shadow-2xl transition duration-300 md:hidden ${floating ? "mx-3 mt-2 rounded-2xl" : ""} ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
                 style={{ background: `color-mix(in oklab, ${color} 45%, black)` }}>
                 <ul className="space-y-1 pt-3">
                     {links.flatMap((link) => link.children ? [{ heading: link.label }, ...link.children] : [link]).map((link, i) => (

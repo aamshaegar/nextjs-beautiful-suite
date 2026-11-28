@@ -445,7 +445,7 @@
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",
-      "description": "A responsive navigation bar: hover pill, growing underline on the current page, dropdowns, animated mobile menu. Solid, gradient, glass or slanted.",
+      "description": "A responsive navigation bar: hover pill, growing underline on the current page, dropdowns, animated mobile menu. Solid, gradient, glass, slanted, floating or light.",
       "categories": [
         "navigation"
       ],
@@ -467,6 +467,111 @@
       "files": [
         {
           "path": "registry/beautiful/navigation/styled-link.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app sidebar with grouped links, the current page as a soft pill, badges, a footer action and a collapsed mode.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/sidebar.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-header",
+      "type": "registry:ui",
+      "title": "App Header",
+      "description": "The header of an app page: icon, eyebrow, title and subtitle, icon buttons with count bubbles.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/app-header.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "A breadcrumb trail from a list of items or built automatically from the current path.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/breadcrumbs.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-badge",
+      "type": "registry:ui",
+      "title": "Notification Badge",
+      "description": "A count badge: a pill with a ringing bell, a bubble on an icon, or a pulsing dot.",
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/feedback/notification-badge.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "info-tooltip",
+      "type": "registry:ui",
+      "title": "Info Tooltip",
+      "description": "A small info icon that shows a tooltip on hover or focus, on the side with more room.",
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/feedback/info-tooltip.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinning-rings",
+      "type": "registry:ui",
+      "title": "Spinning Rings",
+      "description": "A decorative background of dashed rings turning slowly in opposite directions.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/spinning-rings.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "\u201cHow it works\u201d steps, numbered or with images, fading in one after the other on scroll.",
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/content/steps.jsx",
           "type": "registry:ui"
         }
       ]

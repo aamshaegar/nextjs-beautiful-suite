@@ -26,13 +26,13 @@ Each component page of the docs site has these commands ready to copy, plus a **
 | Group | Components |
 | --- | --- |
 | Fade effects | Fade Component (page transitions), Fade In, Reveal, Crossfade Image, Scroll Hint |
-| Navigation | Navbar, Styled Link |
+| Navigation | Navbar (solid, gradient, glass, slanted, floating, light), Sidebar, App Header, Breadcrumbs, Styled Link |
 | Books | Card Fan, Flip Book |
 | Collections | Card, Grid View, List View, Table View |
-| Content | Auto Accordion, Image Slideshow, FAQ, Video Cards, Team Grid, Clock Badge |
+| Content | Auto Accordion, Image Slideshow, FAQ, Video Cards, Team Grid, Clock Badge, Steps, Spinning Rings |
 | Controls | Theme Toggle, View Toggle |
 | Overlays | PDF Viewer, PDF Reader, Image Lightbox, Cookie Banner, PWA Install Prompt, Session Watcher |
-| Feedback | Spinner, Status Card |
+| Feedback | Spinner, Status Card, Notification Badge, Info Tooltip |
 | Pages | Status Screen |
 | Base | Button |
 

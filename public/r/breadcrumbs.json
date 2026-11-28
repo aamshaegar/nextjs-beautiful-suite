@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "title": "Breadcrumbs",
+  "description": "A breadcrumb trail from a list of items or built automatically from the current path.",
+  "files": [
+    {
+      "path": "registry/beautiful/navigation/breadcrumbs.jsx",
+      "content": "// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Breadcrumb trail. Give it the items, or just the current path and it builds them\n// (\"/docs/getting-started\" → Home / Docs / Getting Started).\n//\n//   <Breadcrumbs path=\"/projects/new-site/settings\" color=\"indigo\" />\n//   <Breadcrumbs items={[{ label: \"Home\", href: \"/\" }, { label: \"Shop\", href: \"/shop\" }, { label: \"Shoes\" }]} />\n//\n// Client-side navigation: linkAs={Link} (next/link), or linkAs={Link} linkProp=\"to\" (React Router).\n\nconst fromPath = (path, home) => {\n    const parts = path.split(\"/\").filter(Boolean);\n    return [\n        { label: home, href: \"/\" },\n        ...parts.map((part, i) => ({\n            label: decodeURIComponent(part).replace(/[-_]/g, \" \").replace(/\\b\\w/g, (c) => c.toUpperCase()),\n            href: \"/\" + parts.slice(0, i + 1).join(\"/\"),\n        })),\n    ];\n};\n\nexport default function Breadcrumbs({ items, path, home = \"Home\", separator = \"/\", color = \"blue\", linkAs: LinkTag = \"a\", linkProp = \"href\" }) {\n    color = COLORS[color] ?? color;\n    const crumbs = items ?? fromPath(path ?? \"/\", home);\n\n    return (\n        <nav aria-label=\"Breadcrumb\">\n            <ol className=\"flex flex-wrap items-center gap-1.5 text-sm\">\n                {crumbs.map((crumb, i) => {\n                    const current = i === crumbs.length - 1;\n                    return (\n                        <li key={`${crumb.label}-${i}`} className=\"flex items-center gap-1.5\">\n                            {i > 0 && <span aria-hidden className=\"opacity-40\">{separator}</span>}\n                            {current || !crumb.href ? (\n                                <span aria-current={current ? \"page\" : undefined} className=\"rounded-md px-2 py-0.5 font-semibold\" style={{ color, background: `color-mix(in oklab, ${color} 12%, transparent)` }}>\n                                    {crumb.label}\n                                </span>\n                            ) : (\n                                <LinkTag {...{ [linkProp]: crumb.href }} className=\"rounded-md px-2 py-0.5 opacity-70 transition hover:opacity-100 hover:underline\">\n                                    {crumb.label}\n                                </LinkTag>\n                            )}\n                        </li>\n                    );\n                })}\n            </ol>\n        </nav>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:ui"
+}

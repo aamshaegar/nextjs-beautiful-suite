@@ -33,6 +33,13 @@ import PdfReader from "@/registry/beautiful/overlay/pdf-reader";
 import Navbar from "@/registry/beautiful/navigation/navbar";
 import StyledLink from "@/registry/beautiful/navigation/styled-link";
 import FadeComponent from "@/registry/beautiful/fade/fade-component";
+import Sidebar from "@/registry/beautiful/navigation/sidebar";
+import AppHeader from "@/registry/beautiful/navigation/app-header";
+import Breadcrumbs from "@/registry/beautiful/navigation/breadcrumbs";
+import NotificationBadge from "@/registry/beautiful/feedback/notification-badge";
+import InfoTooltip from "@/registry/beautiful/feedback/info-tooltip";
+import SpinningRings from "@/registry/beautiful/content/spinning-rings";
+import Steps from "@/registry/beautiful/content/steps";
 import { IMAGES } from "./sample-images";
 import { BASE_PATH } from "@/lib/site";
 
@@ -559,14 +566,16 @@ function NavbarDemo() {
         <div className="w-full space-y-6">
             <div className="flex flex-wrap items-center gap-3 text-sm">
                 <select value={variant} onChange={(e) => setVariant(e.target.value)} className="rounded-lg border bg-card px-2 py-1.5">
-                    {["solid", "gradient", "glass", "slanted"].map((v) => <option key={v}>{v}</option>)}
+                    {["solid", "gradient", "glass", "slanted", "floating", "light"].map((v) => <option key={v}>{v}</option>)}
                 </select>
                 <span className="text-muted-foreground">Click the links to move the “current page”. Narrow the window for the mobile menu.</span>
             </div>
             <div onClickCapture={pick} className="overflow-visible rounded-xl border bg-muted/40 pb-40">
                 <Navbar key={variant} brand={<span>◆ Brand</span>} links={NAV_LINKS} active={active} variant={variant} color={color} sticky={false}
-                    actions={<><StyledLink href="#login" variant="pill" color="white" className="text-sm text-white">Log in</StyledLink>
-                        <StyledLink href="#signup" variant="button" color="white" className="!text-neutral-900 text-sm">Sign up</StyledLink></>} />
+                    actions={["floating", "light"].includes(variant)
+                        ? <StyledLink href="#login" variant="button" color={color} className="text-sm">Log in</StyledLink>
+                        : <><StyledLink href="#login" variant="pill" color="white" className="text-sm text-white">Log in</StyledLink>
+                            <StyledLink href="#signup" variant="button" color="white" className="!text-neutral-900 text-sm">Sign up</StyledLink></>} />
             </div>
             <ColorPicker color={color} onChange={setColor} />
         </div>
@@ -630,7 +639,131 @@ function FadeComponentDemo() {
     );
 }
 
+const SIDEBAR_SECTIONS = [
+    { label: "Main", links: [{ href: "#dashboard", label: "Dashboard", icon: "▦" }, { href: "#projects", label: "Projects", icon: "📁", badge: 3 }, { href: "#reports", label: "Reports", icon: "📊" }] },
+    { label: "Settings", links: [{ href: "#users", label: "Users", icon: "👥" }, { href: "#account", label: "Account", icon: "⚙" }] },
+];
+
+function SidebarDemo() {
+    const [color, setColor] = useState(COLORS[0]);
+    const [active, setActive] = useState("#dashboard");
+    const [collapsed, setCollapsed] = useState(false);
+    const pick = (e) => {
+        const a = e.target.closest("a[href^='#']");
+        if (a) { e.preventDefault(); setActive(a.getAttribute("href")); }
+    };
+    return (
+        <div className="w-full space-y-6">
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={collapsed} onChange={(e) => setCollapsed(e.target.checked)} /> collapsed</label>
+            <div onClickCapture={pick} className="flex h-[30rem] overflow-hidden rounded-xl border">
+                <Sidebar brand={{ name: "My App", subtitle: "Admin panel" }} sections={SIDEBAR_SECTIONS} active={active} collapsed={collapsed}
+                    color={HEX[color] ?? color} footer={{ label: "Log out", icon: "⎋" }} />
+                <div className="flex-1 bg-muted/40 p-6 text-sm text-muted-foreground">Page content</div>
+            </div>
+            <ColorPicker color={color} onChange={setColor} />
+        </div>
+    );
+}
+
+function AppHeaderDemo() {
+    const [color, setColor] = useState("indigo");
+    const [count, setCount] = useState(4);
+    return (
+        <div className="w-full space-y-6">
+            <div className="overflow-hidden rounded-xl border">
+                <AppHeader icon="📄" eyebrow="Project" title="Annual report" subtitle="Last edit 2 hours ago" color={HEX[color] ?? color}
+                    buttons={[{ icon: "🔔", label: "Notifications", onClick: () => setCount(0), count }, { icon: "?", label: "Help" }]}>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: HEX[color] ?? color }}>AB</span>
+                </AppHeader>
+                <div className="h-24 bg-muted/40" />
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+                <ColorPicker color={color} onChange={setColor} />
+                <button onClick={() => setCount(count + 1)} className="ml-auto rounded-lg border px-3 py-1.5 hover:bg-muted">+1 notification</button>
+            </div>
+        </div>
+    );
+}
+
+const BreadcrumbsDemo = () => (
+    <WithColor>
+        {(color) => (
+            <div className="space-y-4" onClickCapture={(e) => e.preventDefault()}>
+                <Breadcrumbs path="/projects/new-website/settings" color={color} />
+                <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }, { label: "Shoes" }]} separator="›" color={color} />
+            </div>
+        )}
+    </WithColor>
+);
+
+function NotificationBadgeDemo() {
+    const [color, setColor] = useState("red");
+    const [count, setCount] = useState(5);
+    return (
+        <div className="w-full space-y-8">
+            <div className="flex flex-wrap items-center justify-center gap-10">
+                <NotificationBadge count={count} color={HEX[color] ?? color} />
+                <NotificationBadge count={count} variant="bubble" color={HEX[color] ?? color}>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border bg-card text-xl">🔔</span>
+                </NotificationBadge>
+                <NotificationBadge count={count} variant="dot" color={HEX[color] ?? color} />
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+                <ColorPicker color={color} onChange={setColor} />
+                <div className="ml-auto flex gap-2">
+                    <button onClick={() => setCount(Math.max(0, count - 1))} className="rounded-lg border px-3 py-1.5 hover:bg-muted">−1</button>
+                    <button onClick={() => setCount(count + 1)} className="rounded-lg border px-3 py-1.5 hover:bg-muted">+1</button>
+                    <button onClick={() => setCount(120)} className="rounded-lg border px-3 py-1.5 hover:bg-muted">120</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+const InfoTooltipDemo = () => (
+    <WithColor initial="violet">
+        {(color) => (
+            <div className="flex flex-wrap items-center justify-center gap-12 pt-16">
+                <InfoTooltip text="Only admins can see this section." color={color}>Visibility</InfoTooltip>
+                <InfoTooltip text="Opens below." side="bottom" color={color}>Bottom</InfoTooltip>
+                <InfoTooltip text="Opens on the right." side="right" color={color} width={180}>Right</InfoTooltip>
+            </div>
+        )}
+    </WithColor>
+);
+
+function SpinningRingsDemo() {
+    const [color, setColor] = useState("white");
+    const [rings, setRings] = useState(2);
+    return (
+        <div className="w-full space-y-6">
+            <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-xl" style={{ background: "linear-gradient(135deg, #1e1b4b, #312e81, #4338ca)" }}>
+                <SpinningRings rings={rings} size={520} speed={40} color={HEX[color] ?? color} opacity={0.2} />
+                <h3 className="relative text-3xl font-bold text-white">Hero title</h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+                <ColorPicker color={color} onChange={setColor} />
+                <label className="ml-auto flex items-center gap-2">Rings <input type="range" min={1} max={4} value={rings} onChange={(e) => setRings(Number(e.target.value))} /><code>{rings}</code></label>
+            </div>
+        </div>
+    );
+}
+
+const STEPS = [
+    { title: "Describe your project", text: "Set your goals and build a path that fits." },
+    { title: "Pick the questions", text: "Choose what to ask, for the right audience." },
+    { title: "Collect the answers", text: "Get clear feedback and export the results." },
+];
+const StepsDemo = () => <WithColor initial="indigo">{(color) => <Steps key={color} title="How it works" steps={STEPS} color={color} className="w-full" />}</WithColor>;
+
 const demos = {
+    sidebar: SidebarDemo,
+    "app-header": AppHeaderDemo,
+    breadcrumbs: BreadcrumbsDemo,
+    "notification-badge": NotificationBadgeDemo,
+    "info-tooltip": InfoTooltipDemo,
+    "spinning-rings": SpinningRingsDemo,
+    steps: StepsDemo,
     "fade-component": FadeComponentDemo,
     navbar: NavbarDemo,
     "styled-link": StyledLinkDemo,

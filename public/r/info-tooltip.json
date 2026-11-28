@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "info-tooltip",
+  "title": "Info Tooltip",
+  "description": "A small info icon that shows a tooltip on hover or focus, on the side with more room.",
+  "files": [
+    {
+      "path": "registry/beautiful/feedback/info-tooltip.jsx",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\n\n// Named colors: use one of these, or any CSS color (\"#ff0066\", \"rgb(0 0 0)\", \"var(--brand)\")\nconst COLORS = {\n    blue: \"#3b82f6\", sky: \"#0ea5e9\", cyan: \"#06b6d4\", teal: \"#14b8a6\", emerald: \"#10b981\", lime: \"#84cc16\",\n    amber: \"#f59e0b\", orange: \"#f97316\", red: \"#ef4444\", rose: \"#f43f5e\", pink: \"#ec4899\",\n    violet: \"#8b5cf6\", indigo: \"#6366f1\", slate: \"#64748b\", stone: \"#78716c\",\n};\n\n// Small \"i\" icon that shows a tooltip on hover or focus. Opens on the side with more room.\n//\n//   <InfoTooltip text=\"Visible only to admins.\" />\n//   <InfoTooltip text=\"Any content\" color=\"violet\" side=\"bottom\">Hover me</InfoTooltip>\n//\n// side: \"auto\" | \"top\" | \"bottom\" | \"left\" | \"right\"\n\nconst PLACE = {\n    top: \"bottom-full left-1/2 mb-2 -translate-x-1/2\",\n    bottom: \"top-full left-1/2 mt-2 -translate-x-1/2\",\n    left: \"right-full top-1/2 mr-2 -translate-y-1/2\",\n    right: \"left-full top-1/2 ml-2 -translate-y-1/2\",\n};\n\nexport default function InfoTooltip({ text, side = \"auto\", color = \"blue\", width = 260, children }) {\n    color = COLORS[color] ?? color;\n    const ref = useRef(null);\n    const [open, setOpen] = useState(false);\n    const [place, setPlace] = useState(\"top\");\n\n    const show = () => {\n        if (side === \"auto\") {\n            const r = ref.current.getBoundingClientRect();\n            setPlace(r.top > 120 ? \"top\" : \"bottom\");\n        } else setPlace(side);\n        setOpen(true);\n    };\n\n    return (\n        <span ref={ref} className=\"relative inline-flex items-center gap-1.5\" onMouseEnter={show} onMouseLeave={() => setOpen(false)} onFocus={show} onBlur={() => setOpen(false)}>\n            {children}\n            <button type=\"button\" aria-label=\"More info\" className=\"flex h-5 w-5 items-center justify-center rounded-full font-serif text-xs font-bold text-white italic transition-transform hover:scale-110\" style={{ background: color }}>\n                i\n            </button>\n            <span role=\"tooltip\"\n                className={`pointer-events-none absolute z-50 rounded-lg bg-white px-3.5 py-2.5 text-left text-sm font-normal text-neutral-700 shadow-xl ring-1 ring-black/10 transition duration-150 ${PLACE[place]} ${open ? \"opacity-100\" : \"opacity-0\"}`}\n                style={{ width, borderTop: `3px solid ${color}` }}>\n                {text}\n            </span>\n        </span>\n    );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:ui"
+}
