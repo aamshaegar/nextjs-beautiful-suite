@@ -229,6 +229,21 @@
       ]
     },
     {
+      "name": "language-change",
+      "type": "registry:ui",
+      "title": "Language Change",
+      "description": "A language picker with flags: a button that opens a list of languages, ready to hook to your i18n router.",
+      "categories": [
+        "controls"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/controls/language-change.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "view-toggle",
       "type": "registry:ui",
       "title": "View Toggle",

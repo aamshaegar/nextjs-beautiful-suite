@@ -254,6 +254,32 @@ function Segmented({ options, color, every = 1200 }) {
 
 const ThemeToggleThumb = () => <Segmented options={["◐ Auto", "☀ Light", "☾ Dark"]} color="#3b82f6" />;
 
+function LanguageChangeThumb() {
+    const flags = ["🇬🇧", "🇮🇹", "🇫🇷", "🇩🇪"];
+    const [i, setI] = useState(0);
+    useEffect(() => {
+        const id = setInterval(() => setI((n) => (n + 1) % flags.length), 1400);
+        return () => clearInterval(id);
+    }, [flags.length]);
+    return (
+        <div className="flex w-36 flex-col gap-1.5">
+            <div className="flex items-center gap-2 rounded-lg border bg-card px-2.5 py-1.5 text-xs">
+                <span className="flex-1">Language</span>
+                <span>{flags[i]}</span>
+                <span className="opacity-60">▾</span>
+            </div>
+            <div className="flex flex-col gap-1 rounded-lg border bg-card p-1">
+                {flags.map((f, n) => (
+                    <div key={f} className="flex items-center gap-2 rounded px-1.5 py-0.5 text-[10px] transition-colors"
+                        style={n === i ? { background: "#3b82f61f", color: "#3b82f6" } : undefined}>
+                        <span>{f}</span><span className="h-1.5 flex-1 rounded bg-current opacity-30" />
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
 function ViewToggleThumb() {
     const [grid, setGrid] = useState(true);
     useEffect(() => {
@@ -713,6 +739,7 @@ const thumbs = {
     "table-view": TableViewThumb,
     "theme-toggle": ThemeToggleThumb,
     "view-toggle": ViewToggleThumb,
+    "language-change": LanguageChangeThumb,
     "clock-badge": ClockBadgeThumb,
     faq: FaqThumb,
     "video-cards": VideoCardsThumb,

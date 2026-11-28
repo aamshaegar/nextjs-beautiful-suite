@@ -39,7 +39,7 @@ Each component page of the docs site has these commands ready to copy, plus a **
 | Books | Card Fan, Flip Book |
 | Collections | Card, Grid View, List View, Table View |
 | Content | Auto Accordion, Image Slideshow, FAQ, Video Cards, Team Grid, Clock Badge, Steps, Spinning Rings |
-| Controls | Theme Toggle, View Toggle |
+| Controls | Theme Toggle, View Toggle, Language Change |
 | Overlays | PDF Viewer, PDF Reader, Image Lightbox, Cookie Banner, PWA Install Prompt, Session Watcher |
 | Feedback | Spinner, Status Card, Notification Badge, Info Tooltip |
 | Pages | Status Screen |

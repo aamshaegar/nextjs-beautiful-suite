@@ -17,6 +17,7 @@ import SessionWatcher from "@/registry/beautiful/overlay/session-watcher";
 import { Button } from "@/registry/beautiful/ui/button";
 import ThemeToggle from "@/registry/beautiful/controls/theme-toggle";
 import ViewToggle from "@/registry/beautiful/controls/view-toggle";
+import LanguageChange from "@/registry/beautiful/controls/language-change";
 import ClockBadge from "@/registry/beautiful/content/clock-badge";
 import Faq from "@/registry/beautiful/content/faq";
 import VideoCards from "@/registry/beautiful/content/video-cards";
@@ -295,6 +296,21 @@ function WithColor({ children, initial = COLORS[0], className = "" }) {
 }
 
 const ThemeToggleDemo = () => <WithColor>{(color) => <ThemeToggle color={color} />}</WithColor>;
+
+function LanguageChangeDemo() {
+    const [lang, setLang] = useState("en");
+    return (
+        <WithColor>
+            {(color) => (
+                <div className="flex w-64 flex-col items-center gap-6 pb-64">
+                    <LanguageChange value={lang} onChange={setLang} color={color} />
+                    <LanguageChange value={lang} onChange={setLang} color={color} variant="compact" showLabel={false} />
+                    <p className="text-sm opacity-70">Selected: <code>{lang}</code></p>
+                </div>
+            )}
+        </WithColor>
+    );
+}
 
 function ViewToggleDemo() {
     const [view, setView] = useState("grid");
@@ -862,6 +878,7 @@ const demos = {
     "table-view": () => <CollectionDemo initial="table" />,
     "theme-toggle": ThemeToggleDemo,
     "view-toggle": ViewToggleDemo,
+    "language-change": LanguageChangeDemo,
     "clock-badge": ClockBadgeDemo,
     faq: FaqDemo,
     "video-cards": VideoCardsDemo,
