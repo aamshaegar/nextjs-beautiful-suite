@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/site/code-block";
-import { rawUrl } from "@/lib/site";
+import { addCommand } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Vite" };
 
@@ -30,7 +30,7 @@ export default defineConfig({
 
       <h2>3 · Add a component</h2>
       <CodeBlock title="terminal" lang="bash" lineNumbers={false}
-        code={`mkdir -p src/components/ui\ncurl -o src/components/ui/card-fan.jsx ${rawUrl("registry/beautiful/books/card-fan.jsx")}`} />
+        code={addCommand("card-fan")} />
 
       <h2>4 · Use it</h2>
       <CodeBlock title="src/App.jsx" code={`import CardFan from "./components/ui/card-fan";

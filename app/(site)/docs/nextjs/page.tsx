@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/site/code-block";
-import { rawUrl } from "@/lib/site";
+import { addCommand } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Next.js" };
 
@@ -15,7 +15,7 @@ export default function DocsNext() {
 
       <h2>2 · Add a component</h2>
       <CodeBlock title="terminal" lang="bash" lineNumbers={false}
-        code={`mkdir -p components/ui\ncurl -o components/ui/fade-in.jsx ${rawUrl("registry/beautiful/fade/fade-in.jsx")}`} />
+        code={addCommand("fade-in")} />
 
       <h2>3 · Use it</h2>
       <p>Components with state already start with <code>&quot;use client&quot;</code>, so you can import them from Server Components.</p>

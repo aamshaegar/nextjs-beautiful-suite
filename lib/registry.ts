@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import registry from "@/registry.json";
-import { rawUrl, SITE_URL } from "@/lib/site";
+import { rawUrl, SITE_URL, addCommand } from "@/lib/site";
 
 export type RegistryItem = (typeof registry.items)[number];
 
@@ -32,7 +32,8 @@ export function installCommands(item: RegistryItem, deps: string[]) {
     ...(deps.length ? [`npm install ${deps.join(" ")}`] : []),
   ].join("\n");
   return [
-    { id: "curl", label: "curl", code: curl },
+    { id: "add", label: "Download script", code: addCommand(item.name) },
+    { id: "curl", label: "curl (file only)", code: curl },
     { id: "github", label: "shadcn · GitHub", code: `npx shadcn@latest add ${rawUrl(`public/r/${item.name}.json`)}` },
     ...(SITE_URL ? [{ id: "site", label: "shadcn · site", code: `npx shadcn@latest add ${SITE_URL}/r/${item.name}.json` }] : []),
   ];

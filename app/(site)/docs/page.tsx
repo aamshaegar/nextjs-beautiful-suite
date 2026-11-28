@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/site/code-block";
-import { GITHUB_URL, rawUrl } from "@/lib/site";
+import { GITHUB_URL, rawUrl, addCommand, PUBLIC_URL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Getting started" };
 
@@ -25,20 +25,35 @@ export default function DocsHome() {
         Works with <Link href="/docs/nextjs">Next.js</Link> (App Router) and <Link href="/docs/vite">Vite</Link>.
       </p>
 
-      <h2>Download one component</h2>
-      <p>Every component page has a <strong>Download</strong> button and three ready-to-copy commands.</p>
+      <h2>Download components</h2>
+      <p>Every component page has a <strong>Download</strong> button and ready-to-copy commands.</p>
 
-      <h3>1 · curl (no setup)</h3>
+      <h3>1 · Download script (recommended)</h3>
+      <p>
+        One command, no setup and no shadcn: it saves the components in <code>components/ui</code> (or{" "}
+        <code>src/components/ui</code>) and installs the npm packages they need with your package manager. Needs Node 18+.
+      </p>
+      <CodeBlock title="terminal" lang="bash" lineNumbers={false} code={`${addCommand("card", "pin-map")}
+
+# see every component
+${addCommand("list")}
+
+# options: --dir src/ui   --force (overwrite)   --no-install
+${addCommand("navbar", "--dir", "src/ui")}`} />
+      <p>Windows PowerShell:</p>
+      <CodeBlock title="powershell" lang="powershell" lineNumbers={false} code={`irm ${PUBLIC_URL}/add.mjs | node - card`} />
+
+      <h3>2 · curl (one file)</h3>
       <p>Saves the file straight from GitHub into your project:</p>
       <CodeBlock title="terminal" lang="bash" lineNumbers={false}
         code={`mkdir -p components/ui\ncurl -o components/ui/card.jsx ${rawUrl("registry/beautiful/collections/card.jsx")}`} />
 
-      <h3>2 · shadcn CLI from GitHub</h3>
+      <h3>3 · shadcn CLI from GitHub</h3>
       <p>Downloads the file <em>and</em> installs the npm packages it needs. The project needs a <code>components.json</code> (run <code>npx shadcn@latest init</code> once).</p>
       <CodeBlock title="terminal" lang="bash" lineNumbers={false}
         code={`npx shadcn@latest add ${rawUrl("public/r/card.json")}`} />
 
-      <h3>3 · Clone everything</h3>
+      <h3>4 · Clone everything</h3>
       <CodeBlock title="terminal" lang="bash" lineNumbers={false}
         code={`git clone ${GITHUB_URL}.git\ncd nextjs-beautiful-suite\nnpm install\nnpm run dev`} />
 

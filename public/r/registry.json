@@ -457,6 +457,21 @@
       ]
     },
     {
+      "name": "pill-navbar",
+      "type": "registry:ui",
+      "title": "Pill Navbar",
+      "description": "Landing-page navbar: a centred see-through pill, links that fill with color on hover, a call-to-action button. No burger: items share the width on phones.",
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/navigation/pill-navbar.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "styled-link",
       "type": "registry:ui",
       "title": "Styled Link",
@@ -572,6 +587,42 @@
       "files": [
         {
           "path": "registry/beautiful/content/steps.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pin-map",
+      "type": "registry:ui",
+      "title": "Pin Map",
+      "description": "OpenStreetMap with custom pins in any color, grouped when close, with popups and a selected state. MapLibre GL, free tiles, no API key.",
+      "categories": [
+        "maps"
+      ],
+      "dependencies": [
+        "maplibre-gl"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/maps/pin-map.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "styled-map",
+      "type": "registry:ui",
+      "title": "Styled Map",
+      "description": "OpenStreetMap with a custom look built from one color: light, dark, mono or ancient (parchment atlas). MapLibre GL, free tiles, no API key.",
+      "categories": [
+        "maps"
+      ],
+      "dependencies": [
+        "maplibre-gl"
+      ],
+      "files": [
+        {
+          "path": "registry/beautiful/maps/styled-map.jsx",
           "type": "registry:ui"
         }
       ]

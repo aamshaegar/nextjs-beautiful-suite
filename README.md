@@ -4,9 +4,17 @@ Beautiful, copy-paste React components. Every component is **one self-contained 
 
 Works with **Next.js** and **Vite** · needs **React 19** and **Tailwind CSS v4**.
 
-## Download one component
+## Download components
 
-**curl** — save the file straight from GitHub:
+**Download script** — one command, no shadcn: saves the files in `components/ui` (or `src/components/ui`) and installs the npm packages they need (Node 18+):
+
+```bash
+curl -fsSL https://aamshaegar.github.io/nextjs-beautiful-suite/add.mjs | node - card pin-map
+curl -fsSL https://aamshaegar.github.io/nextjs-beautiful-suite/add.mjs | node - list      # every component
+# options: --dir <folder>  --force  --no-install      ·  Windows: irm <url>/add.mjs | node - card
+```
+
+**curl** — save one file straight from GitHub:
 
 ```bash
 mkdir -p components/ui
@@ -73,7 +81,7 @@ Docs: `/docs` (getting started), `/docs/nextjs`, `/docs/vite`, `/docs/page-trans
 1. Create `registry/beautiful/<group>/<name>.jsx` — self-contained, with a `color` prop and usage examples in the header comment (they become the page's *Usage* box).
 2. Add an item to `registry.json` (`categories: ["<group>"]`).
 3. Add a demo in `components/site/demos.jsx` and a preview in `components/site/thumbs.jsx`.
-4. Run `npm run registry:build` and commit `public/r/`.
+4. Run `npm run registry:build` and commit `public/r/` (the shadcn-from-GitHub command reads it; the site rebuilds its own copy).
 
 ## Forking
 
