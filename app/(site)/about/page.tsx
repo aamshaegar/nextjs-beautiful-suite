@@ -22,7 +22,7 @@ export default function About() {
           Instead of copying the same fade effect, navbar or PDF viewer from one project to the next, every piece
           lives here once, made generic, colorable and ready to download.
         </p>
-        <Link href="/about/author"
+        <Link href="https://aamshaegar.github.io"
           className="group inline-flex items-center gap-3 rounded-2xl border bg-card/60 py-2 pr-5 pl-2 transition hover:border-primary/50 hover:shadow-lg">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">MC</span>
           <span>

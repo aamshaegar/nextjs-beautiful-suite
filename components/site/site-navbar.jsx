@@ -17,7 +17,7 @@ export default function SiteNavbar() {
       brand={
         <Link href="/" className="flex items-center gap-2.5 tracking-tight">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg shadow-md ring-1 ring-white/20" />
+          {/* <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg shadow-md ring-1 ring-white/20" /> */}
           <span>Beautiful <span className="font-normal opacity-80">Suite</span></span>
         </Link>
       }
